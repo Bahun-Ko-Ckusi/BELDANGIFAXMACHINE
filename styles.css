@@ -49,7 +49,7 @@ a:hover { color: var(--accent); }
 .top nav a { color: rgba(236, 228, 212, .78); text-decoration: none; font-weight: 500; font-size: .95rem; }
 .top nav a:hover { color: var(--accent); }
 @media (max-width: 560px) {
-  .top nav a:not([href="#contact"]) { display: none; }
+  .top nav a:not([href$="contact.html"]) { display: none; }
 }
 
 /* ── the studio's title space ──────────────────────────────────────── */
@@ -187,6 +187,27 @@ a:hover { color: var(--accent); }
 }
 .mail:hover { color: #ffb64d; }
 
+/* contact page form */
+.contact-form { display: grid; gap: 8px; max-width: 560px; margin: 8px 0 40px; }
+.contact-form label { font-weight: 500; margin-top: 12px; }
+.contact-form input, .contact-form select, .contact-form textarea {
+  font: 400 1rem/1.5 var(--sans);
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 12px 14px;
+  width: 100%;
+}
+.contact-form textarea { resize: vertical; min-height: 160px; }
+.contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus { border-color: var(--accent); outline: none; }
+.contact-form .btn { justify-self: start; margin-top: 18px; border: 0; font: 700 1rem/1 var(--sans); cursor: pointer; }
+.contact-form .btn:disabled { opacity: .6; cursor: wait; }
+.form-status { margin: 4px 0 0; color: var(--text); min-height: 1.6em; }
+/* honeypot field stays off-screen */
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.or-mail { margin-bottom: 10px; }
+.form-note { font-size: .9rem; }
+
 /* ── footer ────────────────────────────────────────────────────────── */
 
 .foot {
@@ -247,3 +268,4 @@ a:hover { color: var(--accent); }
 .age-block { color: var(--text); border-left: 3px solid var(--accent); padding-left: 14px; }
 .notice { border: 1px solid var(--accent); padding: 16px 18px; margin: 8px 0 28px; max-width: 64ch; }
 .notice p { color: var(--text); margin: 0; }
+.contact-link { margin-top: 24px; }

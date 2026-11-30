@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e0c0a">
+<meta name="color-scheme" content="dark">
+<title>Contact — Beldangi Fax Machine LC</title>
+<meta name="description" content="Send a message to Beldangi Fax Machine LC, makers of Toadstool.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="studio" href="./">Beldangi Fax Machine LC</a>
+  <nav aria-label="Pages">
+    <a href="./#toadstool">Toadstool</a>
+    <a href="./#studio">Studio</a>
+    <a href="contact.html" aria-current="page">Contact</a>
+  </nav>
+</header>
+
+<main class="doc">
+  <h1>Contact</h1>
+  <p class="updated">For business, press, or anything else. Your message goes straight to our inbox,
+  and you&rsquo;ll get an email back saying we got it.</p>
+
+  <!-- Without JavaScript this still posts to FormSubmit, which shows its own thank-you page. -->
+  <form class="contact-form" action="https://formsubmit.co/beldangifaxmachine@gmail.com" method="POST">
+    <label for="name">Name</label>
+    <input id="name" name="name" type="text" autocomplete="name" required maxlength="120">
+
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email" required maxlength="200">
+
+    <label for="topic">What it&rsquo;s about</label>
+    <select id="topic" name="topic">
+      <option>General</option>
+      <option>Business</option>
+      <option>Press</option>
+      <option>Toadstool (the game)</option>
+      <option>Bug or problem</option>
+    </select>
+
+    <label for="message">Message</label>
+    <textarea id="message" name="message" rows="7" required maxlength="5000"></textarea>
+
+    <!-- FormSubmit settings: subject line, table layout, and the auto-reply the sender gets -->
+    <input type="hidden" name="_subject" value="New message from beldangifaxmachine.com">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_next" value="https://beldangifaxmachine.com/contact.html?sent=1">
+    <input type="hidden" name="_autoresponse" value="Thanks for writing to Beldangi Fax Machine LC. We got your message and will reply from beldangifaxmachine@gmail.com as soon as we can.">
+    <!-- spam trap: people never see or fill this, bots do -->
+    <input type="text" name="_honey" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <button class="btn" type="submit">Send message</button>
+    <p class="form-status" role="status" aria-live="polite"></p>
+  </form>
+
+  <p class="or-mail">Or email us directly:
+  <a class="mail" href="mailto:beldangifaxmachine@gmail.com">beldangifaxmachine@gmail.com</a></p>
+  <p class="form-note">Messages are delivered by FormSubmit. See our <a href="privacy.html#email">Privacy Policy</a>.</p>
+</main>
+
+<footer class="foot">
+  <nav class="foot-links" aria-label="Legal">
+    <a href="./">Home</a>
+    <a href="terms.html">Terms of Service</a>
+    <a href="eula.html">EULA</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="age.html">18+ Notice</a>
+  </nav>
+  <p>&copy; <span id="year">2026</span> Beldangi Fax Machine LC. All rights reserved.</p>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const form = document.querySelector('.contact-form');
+  const status = form.querySelector('.form-status');
+  const button = form.querySelector('button');
+
+  // Coming back from FormSubmit's no-JS flow lands here with ?sent=1
+  if (new URLSearchParams(location.search).has('sent')) {
+    status.textContent = 'Message sent. Check your inbox for our reply that we got it.';
+  }
+
+  // Send in the background so people stay on our page.
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    button.disabled = true;
+    status.textContent = 'Sending...';
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/beldangifaxmachine@gmail.com', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(form)
+      });
+      const data = await res.json();
+      // FormSubmit answers success as the string "true"
+      if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'failed');
+      form.reset();
+      status.textContent = 'Message sent. Check your inbox for our reply that we got it.';
+    } catch (err) {
+      status.textContent = 'That didn’t send. Please email us at beldangifaxmachine@gmail.com instead.';
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>

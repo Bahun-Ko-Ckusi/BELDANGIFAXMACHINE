@@ -9,7 +9,7 @@ import pathlib
 import re
 import sys
 
-UPDATED = "November 20, 2026"
+UPDATED = "November 29, 2026"
 EMAIL = "beldangifaxmachine@gmail.com"
 MAIL = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
 GAME_SITE = "https://bahun-ko-ckusi.github.io/toadstoolweblink/"
@@ -304,9 +304,12 @@ identify you personally.</p>
   <li>Fonts load from Google Fonts, which may receive your IP address when a page loads.</li>
 </ul>
 """),
-    ("email", "If you email us", """
+    ("email", "If you email us or use the contact form", """
 <p>If you email us, we receive your email address and whatever you write. We use it only to
 reply to you and keep it only as long as we need to. Ask us and we&rsquo;ll delete it.</p>
+<p>The contact form on the Beldangi Fax Machine LC site sends your name, email address, topic
+and message to our inbox through FormSubmit (formsubmit.co), which also emails you an automatic
+note saying we got it. FormSubmit handles that data under its own privacy policy.</p>
 """),
     ("use", "How we use information", """
 <p>We use the information above only to run the game&rsquo;s online features, fix bugs, keep
@@ -316,7 +319,7 @@ players.</p>
     ("sharing", "Who we share it with", """
 <p>We don&rsquo;t sell or rent your personal information. It is handled for us by the services
 named above (Supabase for the game&rsquo;s server, Valve for Steam, GitHub for website hosting,
-Google for fonts), which may process it in the United States and other countries. We share it
+Google for fonts, FormSubmit for the contact form), which may process it in the United States and other countries. We share it
 with anyone else only if the law requires us to.</p>
 """),
     ("age", "Adults only", """
