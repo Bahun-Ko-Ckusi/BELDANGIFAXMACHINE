@@ -1,48 +1,56 @@
-// The mushrooms on the first screen grow while you scroll down and shrink again on the way up. The pictures are the
-// game's own models with the game's own growth, from a pin to an open cap. A phone gets one of them, picked at random.
+// The mushrooms on the first screen grow while the page rises over them and shrink again on the way back. The pictures
+// are the game's own mushrooms with the game's own growth, from a pin to an open cap. A phone gets one, picked at random.
 {
-  const GROWN = 47, ACROSS = 8, DOWN = 6;
-  // how far they are at the top of the page
-  const YOUNG = 0.42;
   const garden = document.querySelector('.garden');
-  const hero = garden.closest('.hero');
-  const stage = garden.closest('.stage');
   const phone = matchMedia('(max-width: 700px), (max-height: 500px)');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canvases = [...garden.querySelectorAll('canvas')];
 
-  const beds = [...garden.querySelectorAll('canvas')].map((canvas, i) => ({
-    canvas, picture: null, asked: false, at: 0, shown: -1,
-    // they do not all open at the same moment
-    late: i * 2 % 5 * 0.05,
+  // never the same one twice in a row, and not the tiny one
+  const before = sessionStorage.getItem('mushroom');
+  const choice = canvases.filter(({ dataset: { mushroom } }) => mushroom !== before && mushroom !== 'pinwheel');
+  const picked = choice[Math.floor(Math.random() * choice.length)];
+  picked.classList.add('picked');
+  sessionStorage.setItem('mushroom', picked.dataset.mushroom);
+
+  const beds = canvases.map((canvas, i) => ({
+    canvas, sheet: null, picture: null, asked: false, at: 0, shown: -1,
+    // how far each one is at the top of the page, and how late it follows: no two are the same age
+    young: 0.53 + i * 3 % 7 * 0.02,
+    late: i * 5 % 7 * 0.02,
   }));
-  // never the same one twice in a row
-  const others = beds.filter(bed => bed.canvas.dataset.mushroom !== sessionStorage.getItem('mushroom'));
-  const picked = others[Math.floor(Math.random() * others.length)];
-  picked.canvas.classList.add('picked');
-  sessionStorage.setItem('mushroom', picked.canvas.dataset.mushroom);
-
+  const sizes = fetch('media/grow/grow.json?v=7').then(answer => answer.json());
   let running = false, last = 0;
 
   function plant() {
-    beds.forEach(bed => {
-      if (bed.asked || (phone.matches && bed !== picked)) return;
+    beds.forEach(async bed => {
+      if (bed.asked || (phone.matches && bed.canvas !== picked)) return;
       bed.asked = true;
       const picture = new Image();
-      picture.onload = () => { bed.picture = picture; wake(); };
-      picture.src = `media/grow/${bed.canvas.dataset.mushroom}${phone.matches ? '_phone' : ''}.webp?v=5`;
+      picture.src = `media/grow/${bed.canvas.dataset.mushroom}.webp?v=7`;
+      try {
+        bed.sheet = (await sizes)[bed.canvas.dataset.mushroom];
+        await picture.decode();
+        // a bitmap stays unpacked, or the browser may stop to unpack the sheet in the middle of a scroll
+        bed.picture = await createImageBitmap(picture);
+      } catch {
+        return;
+      }
+      bed.canvas.width = bed.sheet.wide;
+      bed.canvas.height = bed.sheet.high;
+      wake();
     });
   }
 
   function draw(bed) {
-    const i = Math.round(bed.at * GROWN);
+    const { frames, wide, high } = bed.sheet;
+    const i = Math.round(bed.at * (frames.length - 1));
     if (i === bed.shown) return;
     bed.shown = i;
-    const { canvas, picture } = bed;
-    const w = picture.width / ACROSS, h = picture.height / DOWN;
-    // setting the size also clears the canvas
-    canvas.width = w;
-    canvas.height = h;
-    canvas.getContext('2d').drawImage(picture, i % ACROSS * w, Math.floor(i / ACROSS) * h, w, h, 0, 0, w, h);
+    const [x, y, w, h, left, top] = frames[i];
+    const pen = bed.canvas.getContext('2d');
+    pen.clearRect(0, 0, wide, high);
+    pen.drawImage(bed.picture, x, y, w, h, left, top, w, h);
   }
 
   function step(now) {
@@ -50,14 +58,14 @@
     const passed = Math.min(Math.max(now - last, 0), 100) / 1000;
     last = now;
     const film = document.documentElement.classList.contains('loading');
-    const way = hero.offsetHeight - stage.offsetHeight;
-    const scrolled = way > 0 ? (stage.getBoundingClientRect().top - hero.getBoundingClientRect().top) / way : 1;
+    // all grown before the page has risen to their caps
+    const scrolled = scrollY / (garden.offsetHeight * 0.5);
     running = film;
     beds.forEach(bed => {
       if (!bed.picture) return;
-      const open = Math.min(1, Math.max(0, (scrolled - bed.late) / 0.75));
-      const goal = film ? 0 : YOUNG + (1 - YOUNG) * open;
-      bed.at = calm ? 1 : bed.at + (goal - bed.at) * (1 - Math.exp(-passed * 5));
+      const more = Math.min(1, Math.max(0, (scrolled - bed.late) / 0.88));
+      const goal = film ? 0 : bed.young + (1 - bed.young) * more;
+      bed.at = calm ? 1 : bed.at + (goal - bed.at) * (1 - Math.exp(-passed * 7));
       if (!calm && Math.abs(goal - bed.at) > 0.002) running = true;
       draw(bed);
     });

@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=7">
 <script>
   // The start-up film is the loader. It plays when somebody arrives or reloads, and not when they come back from
   // another page here, follow a link to one section, or asked their device for less motion.
@@ -56,11 +56,8 @@
 
 <!-- without JavaScript this never shows -->
 <div class="loader" role="region" aria-label="Start-up film">
-  <video id="startup" playsinline preload="none" width="1280" height="720"
+  <video id="startup" src="media/startup.mp4?v=7" width="900" height="720" autoplay muted playsinline
          aria-label="A fax machine lights up in the dark and prints a frog. Mushrooms pop up under it and it starts to dance."></video>
-  <div class="loader-buttons">
-    <button type="button" id="sound">Sound off</button>
-  </div>
 </div>
 
 <header class="top">
@@ -75,29 +72,30 @@
 </header>
 
 <main>
+  <!-- grow.js draws the game's own mushrooms here. Without it they stand there grown -->
+  <div class="garden" role="img" aria-label="Mushrooms from Toadstool, growing as you scroll.">
+    <canvas data-mushroom="ruffle_hat" style="--x: 9%; --high: .62"></canvas>
+    <canvas data-mushroom="mica_cap" style="--x: 78%; --high: .70"></canvas>
+    <canvas data-mushroom="freckle_cap" style="--x: 22.5%; --high: .84"></canvas>
+    <canvas data-mushroom="pinwheel" style="--x: 92%; --high: .50"></canvas>
+    <canvas data-mushroom="gentle_giant" style="--x: 35%; --high: .72"></canvas>
+    <canvas data-mushroom="amber_sage" style="--x: 65%; --high: .86"></canvas>
+    <canvas data-mushroom="storybook_spots" style="--x: 50%; --high: 1"></canvas>
+    <noscript><img src="media/grown.webp?v=7" width="1739" height="800" alt=""></noscript>
+  </div>
+
   <section class="hero" aria-labelledby="hero-title">
     <h1 class="unseen" id="hero-title">Beldangi Fax Machine</h1>
-    <div class="stage">
-      <!-- grow.js draws the game's own mushrooms here. Without it they stand there grown -->
-      <div class="garden" role="img" aria-label="Mushrooms from Toadstool, growing as you scroll.">
-        <canvas data-mushroom="stout_baron" width="480" height="576"></canvas>
-        <canvas data-mushroom="amber_sage" width="480" height="576"></canvas>
-        <canvas data-mushroom="drumstick" width="480" height="576"></canvas>
-        <canvas data-mushroom="little_steeple" width="480" height="576"></canvas>
-        <canvas data-mushroom="oakheart" width="480" height="576"></canvas>
-        <noscript><img src="media/grown.webp?v=5" width="1700" height="720" alt=""></noscript>
-      </div>
-      <div class="intro">
-        <p>A super realistic psychology and mycology game starring a toad. Made by a small software and game
-        company in Shelburne, Vermont.</p>
-        <div class="ways">
-          <a class="btn full" href="https://bahun-ko-ckusi.github.io/toadstoolweblink/">Visit the Toadstool site</a>
-          <!-- Steam shows its front page here until our store page is public -->
-          <a class="steam" href="https://store.steampowered.com/app/5671740/">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg>
-            <span><small>Coming soon on</small> Steam</span>
-          </a>
-        </div>
+    <div class="intro">
+      <p>A super realistic psychology and mycology game starring a toad. Made by a small software and game
+      company in Shelburne, Vermont.</p>
+      <div class="ways">
+        <a class="btn full" href="https://bahun-ko-ckusi.github.io/toadstoolweblink/">Visit the Toadstool site</a>
+        <!-- Steam shows its front page here until our store page is public -->
+        <a class="steam" href="https://store.steampowered.com/app/5671740/">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg>
+          <span><small>Coming soon on</small> Steam</span>
+        </a>
       </div>
     </div>
   </section>
@@ -202,74 +200,92 @@
 </dialog>
 
 <script src="logo.js?v=5" data-pictures="media/"></script>
-<script src="grow.js?v=5"></script>
+<script src="grow.js?v=7"></script>
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 
   const page = document.documentElement;
   const loader = document.querySelector('.loader');
-  const startup = document.getElementById('startup');
-  const sound = document.getElementById('sound');
   const moving = document.querySelectorAll('.moving');
   const behind = document.querySelectorAll('.top, main, .foot');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (page.classList.contains('loading')) load(); else loader.remove();
 
-  // Plays the film, and opens the site after it or as soon as the film gives trouble.
+  // Plays the film and opens the site after it. The film itself has no sound, because phones stop a film with sound
+  // that starts by itself; the sound is a file of its own next to it.
   function load() {
-    behind.forEach(part => { part.inert = true; });
-    startup.src = 'media/startup.mp4?v=6';
-    startup.play().catch(() => {
-      // most browsers allow no sound before the first click or key, so the film starts silent and that one turns it on
-      if (!startup.muted) quiet(true);
-      startup.play().catch(openSite);
-      addEventListener('click', loud);
-      addEventListener('keydown', loud);
-    });
-    startup.addEventListener('ended', openSite);
-    startup.addEventListener('error', openSite);
-    sound.addEventListener('click', e => {
-      quiet(!startup.muted);
-      e.stopPropagation();
-      removeEventListener('click', loud);
-      removeEventListener('keydown', loud);
-    });
+    const LENGTH = 6.33;
+    const film = document.getElementById('startup');
+    const sound = new Audio('media/startup.m4a?v=7');
+    const touches = ['pointerup', 'touchend', 'click', 'keydown'];
+    let shown = film, began = 0, last = 0, waited = 0;
+    const at = () => shown === film ? film.currentTime : began ? (performance.now() - began) / 1000 : 0;
 
-    // nobody should wait on a slow line: three seconds without a new picture and the site opens
-    let last = 0, waited = 0;
+    function hear() {
+      if (!at() || document.hidden) return;
+      if (Math.abs(sound.currentTime - at()) > 0.15) sound.currentTime = at();
+      // most browsers hold sound back until somebody touches the page or presses a key: then it comes in with the film
+      sound.play().then(() => touches.forEach(touch => removeEventListener(touch, hear)), () => {});
+    }
+
+    // a phone that saves its battery plays no film at all, but it does show moving pictures
+    function pictures() {
+      if (shown !== film) return;
+      shown = new Image(900, 720);
+      shown.alt = film.getAttribute('aria-label');
+      shown.onload = () => { began = performance.now(); setTimeout(hear, 50); };
+      shown.onerror = finish;
+      shown.src = 'media/startup.webp?v=7';
+      film.replaceWith(shown);
+      film.removeAttribute('src');
+      waited = 0;
+    }
+
+    function finish() {
+      clearInterval(watch);
+      touches.forEach(touch => removeEventListener(touch, hear));
+      document.removeEventListener('visibilitychange', away);
+      openSite(shown);
+    }
+
+    function away() {
+      if (document.hidden) sound.pause(); else hear();
+    }
+
+    behind.forEach(part => { part.inert = true; });
+    document.addEventListener('visibilitychange', away);
+    touches.forEach(touch => addEventListener(touch, hear));
+    film.addEventListener('playing', hear);
+    film.addEventListener('timeupdate', function first() {
+      if (!at()) return;
+      film.removeEventListener('timeupdate', first);
+      hear();
+    });
+    film.addEventListener('ended', finish);
+    film.addEventListener('error', pictures);
+    film.play().catch(pictures);
+
+    // nobody should wait on a slow line: a film that stands still for four seconds gives way to the pictures, and
+    // when those do not come either the site opens
     const watch = setInterval(() => {
-      if (!loader.isConnected) return clearInterval(watch);
       if (document.hidden) return;
-      waited = startup.currentTime > last ? 0 : waited + 250;
-      last = startup.currentTime;
-      if (waited >= 3000) openSite();
+      if (at() >= LENGTH) return finish();
+      waited = at() > last ? 0 : waited + 250;
+      last = at();
+      if (waited < 4000) return;
+      if (shown === film) pictures(); else finish();
     }, 250);
   }
 
-  function quiet(on) {
-    startup.muted = on;
-    sound.textContent = on ? 'Sound on' : 'Sound off';
-  }
-
-  function loud(e) {
-    // Enter or space on the button is a click on it too
-    if (e.target === sound) return;
-    quiet(false);
-    removeEventListener('click', loud);
-    removeEventListener('keydown', loud);
-  }
-
   // The machine shrinks into the logo at the top left while the black goes away.
-  function openSite() {
-    if (!page.classList.contains('loading')) return;
-    const from = startup.getBoundingClientRect();
+  function openSite(film) {
+    const from = film.getBoundingClientRect();
     const to = document.querySelector('.home img').getBoundingClientRect();
-    startup.style.transform = `translate(${to.x + to.width / 2 - from.x - from.width / 2}px, ${to.y + to.height / 2 - from.y - from.height / 2}px) scale(${to.height / from.height * 1.6})`;
+    film.style.transform = `translate(${to.x + to.width / 2 - from.x - from.width / 2}px, ${to.y + to.height / 2 - from.y - from.height / 2}px) scale(${to.height / from.height * 1.6})`;
     page.classList.replace('loading', 'opening');
     behind.forEach(part => { part.inert = false; });
     setTimeout(() => {
-      startup.pause();
       loader.remove();
       page.classList.remove('opening');
     }, 800);
@@ -277,9 +293,20 @@
 
   // The frog only dances while somebody sees him, and not at all if less motion is asked for.
   const watcher = new IntersectionObserver(changes => changes.forEach(({ target, isIntersecting }) => {
-    if (isIntersecting && !calm) target.play().catch(() => {}); else target.pause();
+    if (isIntersecting && !calm) target.play().catch(stopped => { if (stopped.name === 'NotAllowedError') pictures(target); });
+    else target.pause();
   }));
   moving.forEach(video => watcher.observe(video));
+
+  // the same dance as moving pictures, for a phone that plays no films to save its battery
+  function pictures(video) {
+    const dance = new Image(video.width, video.height);
+    dance.className = video.className;
+    dance.alt = '';
+    dance.src = 'media/trip.webp?v=7';
+    watcher.unobserve(video);
+    video.replaceWith(dance);
+  }
 
   // Click a screenshot to see it large.
   const viewer = document.querySelector('.viewer');
