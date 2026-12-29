@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 <script>
   // The start-up film is the loader. It plays when somebody arrives or reloads, and not when they come back from
   // another page here, follow a link to one section, or asked their device for less motion.
@@ -56,16 +56,15 @@
 
 <!-- without JavaScript this never shows -->
 <div class="loader" role="region" aria-label="Start-up film">
-  <video id="startup" muted playsinline preload="none" width="1280" height="720"
+  <video id="startup" playsinline preload="none" width="1280" height="720"
          aria-label="A fax machine lights up in the dark and prints a frog. Mushrooms pop up under it and it starts to dance."></video>
   <div class="loader-buttons">
-    <button type="button" id="sound" aria-pressed="false">Sound on</button>
-    <button type="button" id="skip">Skip</button>
+    <button type="button" id="sound">Sound off</button>
   </div>
 </div>
 
 <header class="top">
-  <a class="home" href="./"><img src="media/logo_small.svg?v=3" width="680" height="510" alt=""><span>Beldangi Fax Machine</span></a>
+  <a class="home" href="./"><img data-print="print_small" src="media/logo_small.svg?v=3" width="680" height="510" alt=""><span>Beldangi Fax Machine</span></a>
   <nav aria-label="Main">
     <a href="#toadstool">The game</a>
     <a href="#roblox">Roblox</a>
@@ -77,20 +76,28 @@
 
 <main>
   <section class="hero" aria-labelledby="hero-title">
-    <!-- the game's own mushroom models, turning -->
-    <video class="moving" src="media/mushrooms.mp4?v=3" poster="media/mushrooms.jpg?v=3" width="1920" height="640" muted loop autoplay playsinline aria-hidden="true"></video>
-    <button type="button" class="pause" id="pause">Pause</button>
-    <h1 id="hero-title">Makers of <span>Toadstool</span></h1>
-    <div class="intro">
-      <p>A super realistic psychology and mycology game starring a toad. Made by a small software and game
-      company in Shelburne, Vermont.</p>
-      <div class="ways">
-        <a class="btn full" href="https://bahun-ko-ckusi.github.io/toadstoolweblink/">Visit the Toadstool site</a>
-        <!-- Steam shows its front page here until our store page is public -->
-        <a class="steam" href="https://store.steampowered.com/app/5671740/">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg>
-          <span><small>Coming soon on</small> Steam</span>
-        </a>
+    <h1 class="unseen" id="hero-title">Beldangi Fax Machine</h1>
+    <div class="stage">
+      <!-- grow.js draws the game's own mushrooms here. Without it they stand there grown -->
+      <div class="garden" role="img" aria-label="Mushrooms from Toadstool, growing as you scroll.">
+        <canvas data-mushroom="stout_baron" width="480" height="576"></canvas>
+        <canvas data-mushroom="amber_sage" width="480" height="576"></canvas>
+        <canvas data-mushroom="drumstick" width="480" height="576"></canvas>
+        <canvas data-mushroom="little_steeple" width="480" height="576"></canvas>
+        <canvas data-mushroom="oakheart" width="480" height="576"></canvas>
+        <noscript><img src="media/grown.webp?v=5" width="1700" height="720" alt=""></noscript>
+      </div>
+      <div class="intro">
+        <p>A super realistic psychology and mycology game starring a toad. Made by a small software and game
+        company in Shelburne, Vermont.</p>
+        <div class="ways">
+          <a class="btn full" href="https://bahun-ko-ckusi.github.io/toadstoolweblink/">Visit the Toadstool site</a>
+          <!-- Steam shows its front page here until our store page is public -->
+          <a class="steam" href="https://store.steampowered.com/app/5671740/">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg>
+            <span><small>Coming soon on</small> Steam</span>
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -135,7 +142,7 @@
 
   <!-- the free game for younger players. It has nothing of the 18+ game in it -->
   <section class="block roblox" id="roblox">
-    <img src="media/roblox.jpg?v=3" width="767" height="432" loading="lazy" decoding="async" alt="A frog in a pink apron holding a mushroom, on a meadow next to a tree stump house. The Toad Stool logo is above.">
+    <img src="media/roblox.jpg?v=5" width="768" height="432" loading="lazy" decoding="async" alt="Seven frogs in mushroom hats and coloured shirts on a meadow with big trees, in Toad Stool on Roblox.">
     <div>
       <h2>Toad Stool on Roblox</h2>
       <p>A free, separate game for a younger audience. We made it ourselves to deter copies of Toadstool on Roblox.</p>
@@ -156,7 +163,7 @@
         inspired by my family&rsquo;s life, and by the lives and stories of people today
         that I find interesting or know firsthand.</p>
       </div>
-      <img src="media/logo_black.svg?v=3" width="680" height="510" loading="lazy" alt="The Beldangi Fax Machine logo: an old fax machine with the name on its front.">
+      <img data-print="print" src="media/logo_black.svg?v=3" width="680" height="510" loading="lazy" alt="The Beldangi Fax Machine logo: an old fax machine with the name on its front.">
     </div>
   </section>
 
@@ -198,6 +205,8 @@
   <div class="viewer-media"></div>
 </dialog>
 
+<script src="logo.js?v=5" data-pictures="media/"></script>
+<script src="grow.js?v=5"></script>
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -205,10 +214,9 @@
   const loader = document.querySelector('.loader');
   const startup = document.getElementById('startup');
   const sound = document.getElementById('sound');
-  const pause = document.getElementById('pause');
-  const moving = [...document.querySelectorAll('.moving')];
+  const moving = document.querySelectorAll('.moving');
   const behind = document.querySelectorAll('.top, main, .foot');
-  let stopped = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (page.classList.contains('loading')) load(); else loader.remove();
 
@@ -216,14 +224,20 @@
   function load() {
     behind.forEach(part => { part.inert = true; });
     startup.src = 'media/startup.mp4?v=3';
-    startup.play().catch(openSite);
+    startup.play().catch(() => {
+      // most browsers allow no sound before the first click or key, so the film starts silent and that one turns it on
+      if (!startup.muted) quiet(true);
+      startup.play().catch(openSite);
+      addEventListener('click', loud);
+      addEventListener('keydown', loud);
+    });
     startup.addEventListener('ended', openSite);
     startup.addEventListener('error', openSite);
-    document.getElementById('skip').addEventListener('click', openSite);
-    sound.addEventListener('click', () => {
-      startup.muted = !startup.muted;
-      sound.textContent = startup.muted ? 'Sound on' : 'Sound off';
-      sound.setAttribute('aria-pressed', String(!startup.muted));
+    sound.addEventListener('click', e => {
+      quiet(!startup.muted);
+      e.stopPropagation();
+      removeEventListener('click', loud);
+      removeEventListener('keydown', loud);
     });
 
     // nobody should wait on a slow line: three seconds without a new picture and the site opens
@@ -235,6 +249,19 @@
       last = startup.currentTime;
       if (waited >= 3000) openSite();
     }, 250);
+  }
+
+  function quiet(on) {
+    startup.muted = on;
+    sound.textContent = on ? 'Sound on' : 'Sound off';
+  }
+
+  function loud(e) {
+    // Enter or space on the button is a click on it too
+    if (e.target === sound) return;
+    quiet(false);
+    removeEventListener('click', loud);
+    removeEventListener('keydown', loud);
   }
 
   // The machine shrinks into the logo at the top left while the black goes away.
@@ -252,20 +279,11 @@
     }, 800);
   }
 
-  // The mushrooms and the frog only move while somebody sees them.
-  const seen = new Set();
-  function move() {
-    moving.forEach(video => {
-      if (seen.has(video) && !stopped) video.play().catch(() => {}); else video.pause();
-    });
-    pause.textContent = stopped ? 'Play' : 'Pause';
-  }
-  const watcher = new IntersectionObserver(changes => {
-    changes.forEach(change => { if (change.isIntersecting) seen.add(change.target); else seen.delete(change.target); });
-    move();
-  });
+  // The frog only dances while somebody sees him, and not at all if less motion is asked for.
+  const watcher = new IntersectionObserver(changes => changes.forEach(({ target, isIntersecting }) => {
+    if (isIntersecting && !calm) target.play().catch(() => {}); else target.pause();
+  }));
   moving.forEach(video => watcher.observe(video));
-  pause.addEventListener('click', () => { stopped = !stopped; move(); });
 
   // Click a screenshot to see it large.
   const viewer = document.querySelector('.viewer');

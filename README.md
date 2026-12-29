@@ -14,13 +14,16 @@ Live: https://beldangifaxmachine.com (custom domain, `CNAME` file)
 | `terms.html` | Terms of Service for Toadstool and this site |
 | `privacy.html` | Privacy Policy |
 | `404.html` | Not-found page |
+| `grow.js` | Grows the mushrooms on the first screen while you scroll. A phone gets one, picked at random |
+| `logo.js` | Prints the frog out of a logo under the mouse. The Toadstool site has the same file |
 | `styles.css` | All styling: black and white like the logo, colour only comes from the game's pictures |
-| `media/` | `startup.mp4` (our start-up film), `trip.mp4` (the frog dancing for ever), `mushrooms.mp4` (the game's mushroom models turning), the logo, and game pictures |
+| `media/` | `startup.mp4` (our start-up film), `trip.mp4` (the frog dancing for ever), `grow/` (the game's mushrooms from pin to open cap, 48 pictures to a sheet), `print.webp` and `print_small.webp` (the frog printing out of the logo), the logo, and game pictures |
 
 The logo, the start-up film and the dancing frog are made in the game's project by `tools/build_company_intro.py web FOLDER`
 (VectorCraft, AniCraft and SoundCraft), so change them there and copy them over.
 
-The film plays when somebody arrives or reloads. Only its Skip button skips it. It does not play for people who come
+The film plays when somebody arrives or reloads. It cannot be skipped. It plays with sound where the browser allows that. Most browsers
+hold the sound back until the first click or key, so then it starts silent and that click turns it on. It does not play for people who come
 back from another page here, follow a link to one section, or asked their device for less motion, and the site opens by
 itself if the film cannot play or stands still for three seconds.
 

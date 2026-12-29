@@ -484,11 +484,11 @@ def game_page(title, body):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 <header class="top">
-  <a class="home" href="./"><img src="gallery/logo.svg?v=4" width="680" height="841" alt=""><span>Toadstool</span></a>
+  <a class="home" href="./"><img data-print="print" data-frog src="gallery/logo.svg?v=4" width="680" height="841" alt=""><span>Toadstool</span></a>
   <nav aria-label="Pages">
     <a href="terms.html">Terms</a>
     <a href="eula.html">EULA</a>
@@ -515,6 +515,8 @@ def game_page(title, body):
   </nav>
   <p>&copy; 2026 <a href="https://beldangifaxmachine.com/">Beldangi Fax Machine LC</a>, 145 Pine Haven Shores Rd, #1000A, Shelburne, VT 05482. Toadstool is for adults 18+.</p>
 </footer>
+
+<script src="logo.js?v=5" data-pictures="gallery/"></script>
 </body>
 </html>
 """
@@ -537,11 +539,11 @@ def co_page(title, body):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 <header class="top">
-  <a class="home" href="./"><img src="media/logo_small.svg?v=3" width="680" height="510" alt=""><span>Beldangi Fax Machine</span></a>
+  <a class="home" href="./"><img data-print="print_small" src="media/logo_small.svg?v=3" width="680" height="510" alt=""><span>Beldangi Fax Machine</span></a>
   <nav aria-label="Pages">
     <a href="./#toadstool">Toadstool</a>
     <a href="terms.html">Terms</a>
@@ -567,6 +569,8 @@ def co_page(title, body):
   </nav>
   <p>&copy; 2026 Beldangi Fax Machine LC. All rights reserved.</p>
 </footer>
+
+<script src="logo.js?v=5" data-pictures="media/"></script>
 </body>
 </html>
 """

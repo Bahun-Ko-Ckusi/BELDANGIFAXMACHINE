@@ -49,8 +49,8 @@ img, video { display: block; max-width: 100%; height: auto; }
 .loading body { overflow: hidden; }
 /* the machine stands in the middle of the film, the rest of it is only black */
 .loader video { width: min(600px, 90vw, 84svh); aspect-ratio: 1.25; object-fit: cover; }
-.loader-buttons { display: flex; gap: 32px; margin-top: 12px; }
-.loader button, .pause {
+.loader-buttons { margin-top: 12px; }
+.loader button {
   font: 500 1rem/1 var(--sans);
   color: var(--soft);
   background: none;
@@ -60,7 +60,7 @@ img, video { display: block; max-width: 100%; height: auto; }
   text-decoration: underline;
   text-underline-offset: .3em;
 }
-:is(.loader button, .pause):hover { color: var(--ink); }
+.loader button:hover { color: var(--ink); }
 .opening .loader { background: transparent; pointer-events: none; transition: background-color .7s; }
 .opening .loader video { opacity: 0; transition: transform .7s cubic-bezier(.6, 0, .2, 1), opacity .3s .4s; }
 .opening .loader-buttons { visibility: hidden; }
@@ -72,7 +72,8 @@ img, video { display: block; max-width: 100%; height: auto; }
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 16px var(--pad);
+  /* room for the frog over the logo */
+  padding: 28px var(--pad) 14px;
 }
 .home { display: flex; align-items: center; gap: 12px; font-weight: 800; font-stretch: 125%; font-size: 1.1rem; letter-spacing: -0.02em; line-height: 1; text-decoration: none; }
 .home img { width: 52px; }
@@ -80,25 +81,44 @@ img, video { display: block; max-width: 100%; height: auto; }
 .top nav a { font-weight: 500; font-size: 1rem; text-decoration: none; padding: 8px 0; }
 .top nav a:hover, .top nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; }
 
-/* the first screen: mushrooms, what we make, and where to get it */
+/* the frog prints out of a logo under the mouse (logo.js) */
 
-.hero { position: relative; border-bottom: 1px solid var(--line); }
-.hero video { width: 100%; height: min(33.4vw, 52svh); object-fit: cover; }
-.pause { position: absolute; top: 0; right: calc(var(--pad) - 6px); }
-/* one line from edge to edge */
-.hero h1 {
-  font-size: min(calc((100vw - 2 * var(--pad)) / 12.2), 19svh);
-  letter-spacing: -0.045em;
-  line-height: .95;
-  white-space: nowrap;
-  padding: 0 var(--pad);
+.print { position: relative; display: block; flex: none; }
+.print canvas { position: absolute; left: -.44%; width: 100.88%; pointer-events: none; visibility: hidden; }
+.printing canvas { visibility: visible; }
+.printing img { visibility: hidden; }
+/* white pictures, black on white paper */
+.sheet .print canvas { filter: invert(1); }
+
+/* the first screen: the mushrooms stand still in the window and grow (grow.js) while the page goes by */
+
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.hero { --top: 84px; --stage: max(100svh - var(--top), 440px); position: relative; height: 210svh; border-bottom: 1px solid var(--line); }
+.stage {
+  position: sticky;
+  /* in a very low window the foot of it, with the buttons, is what has to stay in view */
+  top: min(var(--top), 100svh - var(--stage));
+  height: var(--stage);
+  overflow-x: clip;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
 }
+/* the biggest one is 35% of the row wide and has to fit over the text */
+.garden { display: flex; align-items: flex-end; justify-content: center; width: min(94%, (var(--stage) - 150px) * 2.38, 2000px); margin: 0 auto; }
+.garden canvas { position: relative; display: block; width: 28%; height: auto; margin: 0 -5%; }
+.garden canvas:nth-child(even) { width: 31%; z-index: 1; }
+.garden canvas:nth-child(3) { width: 35%; z-index: 2; }
+.garden canvas:nth-child(4) { width: 29%; }
+.garden noscript { position: absolute; }
+@media (prefers-reduced-motion: reduce) { .hero, .stage { height: auto; } .stage { position: static; } }
 .intro {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px 48px;
-  padding: 24px var(--pad) clamp(56px, 6vw, 88px);
+  padding: 28px var(--pad) 34px;
+  border-top: 1px solid var(--line);
 }
 .intro p { margin: 0; font-size: clamp(1.05rem, 1rem + .35vw, 1.3rem); line-height: 1.45; max-width: 44ch; }
 .ways { display: flex; flex-wrap: wrap; align-items: stretch; gap: 14px; flex: none; }
@@ -187,7 +207,9 @@ img, video { display: block; max-width: 100%; height: auto; }
 }
 .sheet p { font-size: clamp(1.1rem, 1rem + .45vw, 1.35rem); line-height: 1.55; }
 .sheet p:last-child { margin: 0; }
-.sheet img { width: min(100%, 460px); }
+/* room for the frog above it */
+.sheet .print { width: min(100%, 460px); margin-top: min(40%, 184px); }
+.sheet img { width: 100%; }
 @media (min-width: 860px) { .sheet-in { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
 
 /* contact */
@@ -263,15 +285,12 @@ address { font-style: normal; line-height: 1.5; }
 }
 @media (max-width: 700px) {
   body { font-size: 17px; }
-  .top { flex-wrap: wrap; gap: 4px 20px; padding-top: 14px; padding-bottom: 8px; }
+  .top { flex-wrap: wrap; gap: 4px 20px; padding-top: 26px; padding-bottom: 8px; }
   .home img { width: 46px; }
   .top nav a { font-size: .95rem; }
   /* so that the menu stays one line */
   .top nav a[href$="#roblox"] { display: none; }
-  /* the three in the middle */
-  .hero video { height: min(57vw, 42svh); object-position: 55% 50%; }
-  .hero h1 { font-size: min(calc((100vw - 2 * var(--pad)) / 6.1), 11svh); }
-  .hero h1 span { display: block; }
+  .hero { --top: 113px; --stage: max(100svh - var(--top), 500px); height: 190svh; }
   .ways { width: 100%; flex-direction: column; }
   .ways .btn, .steam { justify-content: center; }
   /* the smaller pictures lie side by side, to swipe through */
@@ -283,4 +302,10 @@ address { font-style: normal; line-height: 1.5; }
   .foot-links a { padding: 10px 0; }
   .contact-more .btn { width: 100%; text-align: center; }
   .roblox .btn { display: block; text-align: center; }
+}
+/* phones, upright or on their side, get one mushroom */
+@media (max-width: 700px), (max-height: 500px) {
+  .garden { flex: 1; width: 100%; min-height: 0; }
+  .garden canvas { display: none; }
+  .garden canvas.picked { display: block; width: auto; max-width: 100%; height: min(100%, 118vw); margin: 0; }
 }
