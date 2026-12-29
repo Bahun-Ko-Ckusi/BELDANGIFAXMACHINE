@@ -193,11 +193,7 @@
     <a href="age.html">18+ Notice</a>
   </nav>
   <p>&copy; <span id="year">2026</span> Beldangi Fax Machine LC. All rights reserved.</p>
-  <p class="credits">Sounds in the start-up film, cut and mixed by us:
-    <a href="https://freesound.org/s/206007/">sw_MalibuOverheadLightSwitch</a> by jppi_Stu and
-    <a href="https://freesound.org/s/268791/">printerswitchon</a> by kwahmah_02, both
-    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, and CC0 recordings by OBXJohn,
-    DisasterServices, lolamadeus, mfearnley, payattention, ryancacophony and spt3125.</p>
+  <p class="credits">Sounds in the start-up film are real recordings, changed by us (cut, re-pitched, filtered and mixed): <a href="https://freesound.org/s/349517/">Faksi, vastaanotto / Fax, receiving a text message (Canon)</a> by YleArkisto and <a href="https://freesound.org/s/1981/">rbh 126bpm tabla 01</a> by RHumphries, both <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, and <a href="https://freesound.org/s/770481/">Mechanical Switch with Fuse Box Hum</a> by CheatinSloth, <a href="https://freesound.org/s/121753/">fax2</a> by ondrosik, <a href="https://freesound.org/s/320008/">dot matrix printer</a> by DisasterServices, <a href="https://freesound.org/s/536759/">Frog</a> by egomassive, from a recording by Craig Smith, <a href="https://freesound.org/s/512052/">JewHarpLoop1 106bpm</a> by MieliTietty and <a href="https://freesound.org/s/434143/">Cork pop</a> by mfearnley, all <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.</p>
 </footer>
 
 <dialog class="viewer" aria-label="Screenshot">
@@ -223,7 +219,7 @@
   // Plays the film, and opens the site after it or as soon as the film gives trouble.
   function load() {
     behind.forEach(part => { part.inert = true; });
-    startup.src = 'media/startup.mp4?v=3';
+    startup.src = 'media/startup.mp4?v=6';
     startup.play().catch(() => {
       // most browsers allow no sound before the first click or key, so the film starts silent and that one turns it on
       if (!startup.muted) quiet(true);
