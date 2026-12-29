@@ -34,69 +34,85 @@ a:hover { text-decoration-thickness: 2px; }
 img, video { display: block; max-width: 100%; height: auto; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 
-/* the first screen: menu, film, name, and what we do */
+/* the start-up film, over everything until the site opens */
 
-.start { display: flex; flex-direction: column; min-height: 100svh; }
+.loader { display: none; }
+:is(.loading, .opening) .loader {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  background: #000;
+}
+.loading body { overflow: hidden; }
+/* the machine stands in the middle of the film, the rest of it is only black */
+.loader video { width: min(600px, 90vw, 84svh); aspect-ratio: 1.25; object-fit: cover; }
+.loader-buttons { display: flex; gap: 32px; margin-top: 12px; }
+.loader button, .pause {
+  font: 500 1rem/1 var(--sans);
+  color: var(--soft);
+  background: none;
+  border: 0;
+  padding: 14px 6px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+:is(.loader button, .pause):hover { color: var(--ink); }
+.opening .loader { background: transparent; pointer-events: none; transition: background-color .7s; }
+.opening .loader video { opacity: 0; transition: transform .7s cubic-bezier(.6, 0, .2, 1), opacity .3s .4s; }
+.opening .loader-buttons { visibility: hidden; }
+
+/* the top of every page */
 
 .top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 20px var(--pad);
+  padding: 16px var(--pad);
 }
-.home img { width: 62px; }
-.top nav { display: flex; gap: clamp(16px, 2.4vw, 36px); }
+.home { display: flex; align-items: center; gap: 12px; font-weight: 800; font-stretch: 125%; font-size: 1.1rem; letter-spacing: -0.02em; line-height: 1; text-decoration: none; }
+.home img { width: 52px; }
+.top nav { display: flex; flex-wrap: wrap; gap: 0 clamp(16px, 2.4vw, 36px); }
 .top nav a { font-weight: 500; font-size: 1rem; text-decoration: none; padding: 8px 0; }
 .top nav a:hover, .top nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; }
 
-.film { position: relative; flex: 1; min-height: 340px; }
-.film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.film #trip { visibility: hidden; }
-.film.tripping #trip { visibility: visible; }
-.film.tripping #startup { visibility: hidden; }
-/* the lines round him run out of the film at the top, so let them fade there */
-.film::after { content: ""; position: absolute; inset: 0 0 auto; height: 13%; background: linear-gradient(#000, transparent); pointer-events: none; }
-.film-buttons { position: absolute; right: var(--pad); bottom: 8px; display: flex; gap: 20px; }
-.film-buttons button {
-  font: 500 .95rem/1 var(--sans);
-  color: var(--soft);
-  background: none;
-  border: 0;
-  padding: 10px 0;
-  cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: .3em;
-}
-.film-buttons button:hover { color: var(--ink); }
+/* the first screen: mushrooms, what we make, and where to get it */
 
+.hero { position: relative; border-bottom: 1px solid var(--line); }
+.hero video { width: 100%; height: min(33.4vw, 52svh); object-fit: cover; }
+.pause { position: absolute; top: 0; right: calc(var(--pad) - 6px); }
 /* one line from edge to edge */
-.start h1 {
-  font-size: calc((100vw - 2 * var(--pad)) / 13);
+.hero h1 {
+  font-size: min(calc((100vw - 2 * var(--pad)) / 12.2), 19svh);
   letter-spacing: -0.045em;
   line-height: .95;
   white-space: nowrap;
-  padding: 14px var(--pad) 0;
+  padding: 0 var(--pad);
 }
-
 .intro {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px 48px;
-  padding: 24px var(--pad) 32px;
+  padding: 24px var(--pad) clamp(56px, 6vw, 88px);
 }
-.intro p { margin: 0; font-size: clamp(1.05rem, 1rem + .35vw, 1.3rem); line-height: 1.45; max-width: 54ch; }
+.intro p { margin: 0; font-size: clamp(1.05rem, 1rem + .35vw, 1.3rem); line-height: 1.45; max-width: 44ch; }
+.ways { display: flex; flex-wrap: wrap; align-items: stretch; gap: 14px; flex: none; }
+.ways .btn { display: flex; align-items: center; font-size: 1.1rem; padding: 13px 30px; }
 
 .steam {
   display: inline-flex;
   align-items: center;
   gap: 16px;
   flex: none;
-  background: #fff;
-  color: #000;
+  background: #000;
+  color: #fff;
   text-decoration: none;
-  padding: 13px 28px 13px 18px;
+  padding: 11px 28px 11px 16px;
   border: 2px solid #fff;
   border-radius: 999px;
   transition: background-color .18s, color .18s;
@@ -104,7 +120,7 @@ img, video { display: block; max-width: 100%; height: auto; }
 .steam svg { width: 46px; height: 46px; fill: currentColor; }
 .steam span { font-weight: 800; font-stretch: 125%; font-size: 1.6rem; line-height: 1; letter-spacing: -0.03em; }
 .steam small { display: block; font-weight: 500; font-stretch: 100%; font-size: .92rem; letter-spacing: 0; margin-bottom: 4px; }
-.steam:hover { background: #000; color: #fff; }
+.steam:hover { background: #fff; color: #000; }
 
 .btn {
   display: inline-block;
@@ -118,35 +134,19 @@ img, video { display: block; max-width: 100%; height: auto; }
   cursor: pointer;
   transition: background-color .18s, color .18s;
 }
-.btn:hover { background: var(--ink); color: var(--paper); }
+.btn:hover, .btn.full { background: var(--ink); color: var(--paper); }
+.btn.full:hover { background: var(--paper); color: var(--ink); }
 
 /* the game */
 
-.game-picture { position: relative; }
-.game-picture img { width: 100%; height: min(56.25vw, 94svh); object-fit: cover; object-position: 60% 80%; }
-.game-picture::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#000, transparent 16%, transparent 76%, #000); }
-.game-picture h2 {
-  position: absolute;
-  z-index: 1;
-  top: clamp(28px, 7vw, 110px);
-  left: var(--pad);
-  font-size: clamp(3rem, 11.5vw, 11rem);
-  letter-spacing: -0.045em;
-  margin: 0;
-}
-
-.game {
-  padding: clamp(28px, 4vw, 56px) var(--pad) clamp(72px, 9vw, 130px);
-  display: grid;
-  gap: 40px clamp(40px, 7vw, 110px);
-}
-.lede { font-size: clamp(1.5rem, 1.1rem + 1.7vw, 2.3rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; max-width: 24ch; margin-bottom: 28px; text-wrap: balance; }
+.game { display: grid; gap: 36px clamp(40px, 7vw, 110px); padding-bottom: clamp(36px, 4vw, 56px); }
+.game h2 { margin-bottom: 28px; text-wrap: balance; }
 @media (min-width: 860px) {
   .game { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
   .game .notice { grid-column: 1 / -1; }
 }
 
-.facts { margin: 0 0 32px; }
+.facts { margin: 0; }
 .facts div { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); }
 .facts dt { color: var(--soft); }
 .facts dd { margin: 0; font-weight: 600; }
@@ -156,25 +156,31 @@ img, video { display: block; max-width: 100%; height: auto; }
 
 /* sections */
 
-.block { padding: 0 var(--pad) clamp(72px, 9vw, 130px); }
+.block { padding: clamp(40px, 5vw, 72px) var(--pad) clamp(56px, 6vw, 96px); }
 
 .shots { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 .shot { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: #111; cursor: zoom-in; overflow: hidden; }
 .shot img { width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-.shot .toad { object-position: 40% 50%; }
-@media (min-width: 760px) {
+.shots .wide img { aspect-ratio: 21 / 9; object-position: 50% 78%; }
+@media (min-width: 700px) {
   .shots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .shots .wide { grid-column: span 2; }
-  .shots li:not(.wide) img { aspect-ratio: auto; position: absolute; inset: 0; }
-  .shots li:not(.wide) .shot { position: relative; }
+  .shots .wide { grid-column: 1 / -1; }
 }
+
+/* the free game for younger players */
+
+.roblox { display: grid; gap: 32px clamp(40px, 5vw, 80px); align-items: center; border-top: 1px solid var(--line); }
+.roblox h2 { margin-bottom: 24px; }
+.roblox .btn { margin-top: 10px; }
+.roblox img { width: 100%; }
+@media (min-width: 860px) { .roblox { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* the studio, on white paper with black ink */
 
 .sheet { --ink: #000; --paper: #fff; --soft: #444; background: var(--paper); color: var(--ink); }
 .sheet ::selection { background: #000; color: #fff; }
 .sheet-in {
-  padding: clamp(72px, 9vw, 130px) var(--pad);
+  padding: clamp(56px, 6vw, 96px) var(--pad);
   display: grid;
   gap: 48px clamp(40px, 7vw, 110px);
   align-items: center;
@@ -186,9 +192,12 @@ img, video { display: block; max-width: 100%; height: auto; }
 
 /* contact */
 
-.contact { padding-top: clamp(72px, 9vw, 130px); }
-.mail { font-weight: 800; font-stretch: 125%; letter-spacing: -0.03em; line-height: 1.2; font-size: min(3.1rem, calc((100vw - 2 * var(--pad)) / 19.8)); }
-.contact-more { display: flex; flex-wrap: wrap; align-items: center; gap: 28px 56px; margin-top: 44px; }
+.contact { display: grid; gap: 40px; align-items: center; padding-top: clamp(56px, 6vw, 96px); }
+.contact h2 { margin-bottom: 24px; }
+.frog { width: min(100%, 340px); justify-self: center; }
+@media (min-width: 860px) { .contact { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); } }
+.mail { font-weight: 800; font-stretch: 125%; letter-spacing: -0.03em; line-height: 1.2; font-size: min(2.4rem, calc((100vw - 2 * var(--pad)) / 19.8)); }
+.contact-more { display: flex; flex-wrap: wrap; align-items: center; gap: 28px 56px; margin-top: 36px; }
 address { font-style: normal; line-height: 1.5; }
 
 .contact-form { display: grid; gap: 8px; max-width: 600px; margin: 8px 0 44px; }
@@ -249,18 +258,21 @@ address { font-style: normal; line-height: 1.5; }
 .close:hover { background: #fff; color: #000; }
 .viewer-media img { width: 100%; height: auto; max-height: 82vh; object-fit: contain; }
 
+@media (max-width: 1100px) {
+  .intro { flex-direction: column; align-items: flex-start; }
+}
 @media (max-width: 700px) {
   body { font-size: 17px; }
-  .start { min-height: 0; }
-  .top { flex-wrap: wrap; gap: 6px 20px; padding-top: 14px; padding-bottom: 6px; }
-  .home img { width: 54px; }
+  .top { flex-wrap: wrap; gap: 4px 20px; padding-top: 14px; padding-bottom: 8px; }
+  .home img { width: 46px; }
   .top nav a { font-size: .95rem; }
-  /* the machine fills the middle of the film, the rest of it is only black */
-  .film { flex: none; min-height: 0; aspect-ratio: 1.04; }
-  .film video { object-fit: cover; }
-  .film-buttons { position: absolute; left: var(--pad); right: auto; bottom: -34px; }
-  .start h1 { font-size: calc((100vw - 2 * var(--pad)) / 7.7); padding-top: 52px; }
-  .start h1 span { display: block; }
-  .intro { flex-direction: column; align-items: flex-start; padding-bottom: 64px; }
-  .game-picture img { height: 112vw; object-position: 47% 100%; }
+  /* so that the menu stays one line */
+  .top nav a[href$="#roblox"] { display: none; }
+  /* the three in the middle */
+  .hero video { height: min(57vw, 42svh); object-position: 55% 50%; }
+  .hero h1 { font-size: min(calc((100vw - 2 * var(--pad)) / 6.1), 11svh); }
+  .hero h1 span { display: block; }
+  .ways { width: 100%; flex-direction: column; }
+  .ways .btn, .steam { justify-content: center; }
+  .shots .wide img { aspect-ratio: 16 / 10; }
 }

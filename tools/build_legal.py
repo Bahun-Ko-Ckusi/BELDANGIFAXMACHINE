@@ -482,16 +482,17 @@ def game_page(title, body):
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{title} - Toadstool</title>
     <meta name="description" content="{title} for Toadstool, an 18+ game by Beldangi Fax Machine LC.">
-    <link rel="icon" type="image/svg+xml" href="gallery/icon.svg">
+    <link rel="icon" type="image/svg+xml" href="gallery/icon.svg?v=3">
+    <link rel="apple-touch-icon" href="gallery/touch-icon.png?v=3">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=2">
+    <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body class="legal">
 
     <header class="nav nav-solid">
-        <a class="wordmark" href="index.html"><img src="gallery/logo.svg" width="84" height="104" alt="">Toadstool</a>
+        <a class="wordmark" href="index.html"><img src="gallery/logo.svg?v=3" width="84" height="104" alt="">Toadstool</a>
         <nav>
             {links}
         </nav>
@@ -526,16 +527,17 @@ def co_page(title, body):
 <meta name="color-scheme" content="dark">
 <title>{title} — Beldangi Fax Machine LC</title>
 <meta name="description" content="{title} for Toadstool and the Beldangi Fax Machine LC websites.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.ico?v=3" sizes="32x32">
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 <header class="top">
-  <a class="home" href="./" aria-label="Beldangi Fax Machine LC, home"><img src="media/logo.svg" width="62" height="50" alt=""></a>
+  <a class="home" href="./"><img src="media/logo_small.svg?v=3" width="680" height="510" alt=""><span>Beldangi Fax Machine</span></a>
   <nav aria-label="Pages">
     <a href="./#toadstool">Toadstool</a>
     <a href="terms.html">Terms</a>
