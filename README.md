@@ -23,7 +23,8 @@ The logo and both films are made in the game's project by `tools/build_company_i
 The Steam button on the home page goes to the store page of app 5671740. Steam shows its front page there until
 the store page is public. After that, change "Coming soon on" if the game is out.
 
-No build step. Edit, commit, push. GitHub Pages serves `main` at the repo root.
+No build step. Edit, commit, push. After a change in `styles.css`, count up the `?v=` behind it in every page (and in
+`tools/build_legal.py`), or people who were here before see the new page with the old styles. GitHub Pages serves `main` at the repo root.
 
 When the terms or privacy policy change, update the "Last updated" date at the top
 of that page.

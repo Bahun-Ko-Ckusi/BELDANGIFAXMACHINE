@@ -486,12 +486,12 @@ def game_page(title, body):
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body class="legal">
 
     <header class="nav nav-solid">
-        <a class="wordmark" href="index.html"><img src="gallery/logo.svg" width="680" height="841" alt="">Toadstool</a>
+        <a class="wordmark" href="index.html"><img src="gallery/logo.svg" width="84" height="104" alt="">Toadstool</a>
         <nav>
             {links}
         </nav>
@@ -531,11 +531,11 @@ def co_page(title, body):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
 <header class="top">
-  <a class="home" href="./" aria-label="Beldangi Fax Machine LC, home"><img src="media/logo.svg" width="680" height="543" alt=""></a>
+  <a class="home" href="./" aria-label="Beldangi Fax Machine LC, home"><img src="media/logo.svg" width="62" height="50" alt=""></a>
   <nav aria-label="Pages">
     <a href="./#toadstool">Toadstool</a>
     <a href="terms.html">Terms</a>
