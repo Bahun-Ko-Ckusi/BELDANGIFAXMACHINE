@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=8">
 <script>
   // The start-up film is the loader. It plays when somebody arrives or reloads, and not when they come back from
   // another page here, follow a link to one section, or asked their device for less motion.
@@ -88,13 +88,17 @@
     <h1 class="unseen" id="hero-title">Beldangi Fax Machine</h1>
     <div class="intro">
       <p>A super realistic psychology and mycology game starring a toad. Made by a small software and game
-      company in Shelburne, Vermont.</p>
+      company in Shelburne, Vermont.
+      <a href="https://bahun-ko-ckusi.github.io/toadstoolweblink/">Visit the Toadstool site</a></p>
       <div class="ways">
-        <a class="btn full" href="https://bahun-ko-ckusi.github.io/toadstoolweblink/">Visit the Toadstool site</a>
         <!-- Steam shows its front page here until our store page is public -->
-        <a class="steam" href="https://store.steampowered.com/app/5671740/">
+        <a class="shop steam" href="https://store.steampowered.com/app/5671740/">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg>
           <span><small>Coming soon on</small> Steam</span>
+        </a>
+        <a class="shop" href="https://www.roblox.com/games/104428875705128/Toad-Stool">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.926 23.998 0 18.892 5.075.002 24 5.108ZM15.348 10.09l-5.282-1.453-1.414 5.273 5.282 1.453z"/></svg>
+          <span><small>Free separate game on</small> Roblox</span>
         </a>
       </div>
     </div>
@@ -102,45 +106,33 @@
 
   <section class="block" id="toadstool" aria-labelledby="game-title">
     <div class="game">
-      <div class="game-text">
-        <h2 id="game-title">A toad, a lab, and a lot of mushrooms</h2>
+      <h2 id="game-title">Run your own mushroom lab</h2>
+      <div>
         <p>You do all of the lab work yourself: agar, culturing, setup, and running your own mycology
         lab to grow mushrooms.</p>
-        <p>Early access has every mushroom in a small simulator. You get the whole lab and
-        an outside area, NPCs to talk to, a library to look around, and orders you can
-        place to have supplies delivered to the lab.</p>
-        <p>A full storyline is coming in about six to nine months. Early supporters will
-        get an early access badge later on.</p>
-      </div>
-      <div class="game-side">
-        <dl class="facts">
-          <div><dt>Platform</dt><dd>PC, on Steam</dd></div>
-          <div><dt>Price</dt><dd>About $14 in early access</dd></div>
-          <div><dt>Release</dt><dd>Early access coming soon</dd></div>
-          <div><dt>Age</dt><dd>18+, mature themes</dd></div>
-          <div><dt>Made with</dt><dd>Godot</dd></div>
-        </dl>
-      </div>
-      <div class="notice">
-        <p><strong>18+ only. Shows drug use (psilocybin) and intense flashing lights.</strong>
+        <p>Early access has every mushroom in a small simulator. You get the whole lab and an outside area, NPCs to talk to,
+        a library to look around, and orders you can place to have supplies delivered to the lab.</p>
+        <p>It is coming soon to Steam for PC, for about $14. A full storyline follows in about six to nine months, and early
+        supporters will get an early access badge later on.</p>
+        <p class="warn"><strong>18+ only. Shows drug use (psilocybin) and intense flashing lights.</strong>
         Toadstool is for adults 18 and over. It depicts the growing and use of psilocybin mushrooms and other drugs, and some scenes have intense flashing colours. The game shows a content warning every time it starts. It is fiction: never eat a wild mushroom because of anything you saw in it. <a href="age.html">18+ content notice</a></p>
       </div>
     </div>
     <ul class="shots" id="screens" aria-label="Screenshots">
       <li class="wide"><button class="shot" type="button" aria-label="View larger: a mushroom on a log at night">
-        <img src="media/night-log.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="A mushroom growing on a mossy fallen log at night in Toadstool."></button></li>
+        <img src="media/night-log-1600.webp" srcset="media/night-log-800.webp 800w, media/night-log-1600.webp 1600w" sizes="(max-width: 700px) 82vw, 100vw" width="1920" height="1080" loading="lazy" decoding="async" alt="A mushroom growing on a mossy fallen log at night in Toadstool."></button></li>
       <li><button class="shot" type="button" aria-label="View larger: rain in the forest at night">
-        <img src="media/rain.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Rain at night over a fallen tree, with white mushrooms in the grass beside it."></button></li>
+        <img src="media/rain-1600.webp" srcset="media/rain-800.webp 800w, media/rain-1600.webp 1600w" sizes="(max-width: 700px) 82vw, 50vw" width="1600" height="900" loading="lazy" decoding="async" alt="Rain at night over a fallen tree, with white mushrooms in the grass beside it."></button></li>
       <li><button class="shot" type="button" aria-label="View larger: mushrooms on a tree stump">
-        <img src="media/stump.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Three small brown mushrooms and moss on a tree stump in tall grass."></button></li>
+        <img src="media/stump-1600.webp" srcset="media/stump-800.webp 800w, media/stump-1600.webp 1600w" sizes="(max-width: 700px) 82vw, 50vw" width="1600" height="900" loading="lazy" decoding="async" alt="Three small brown mushrooms and moss on a tree stump in tall grass."></button></li>
       <li><button class="shot" type="button" aria-label="View larger: the title screen">
-        <img src="media/title-screen.jpg" width="1513" height="851" loading="lazy" decoding="async" alt="The title screen: mushrooms growing on a white block in a wooden room full of shelves with mushrooms."></button></li>
+        <img src="media/title-screen-1600.webp" srcset="media/title-screen-800.webp 800w, media/title-screen-1600.webp 1600w" sizes="(max-width: 700px) 82vw, 50vw" width="1513" height="851" loading="lazy" decoding="async" alt="The title screen: mushrooms growing on a white block in a wooden room full of shelves with mushrooms."></button></li>
     </ul>
   </section>
 
   <!-- the free game for younger players. It has nothing of the 18+ game in it -->
   <section class="block roblox" id="roblox">
-    <img src="media/roblox.jpg?v=5" width="768" height="432" loading="lazy" decoding="async" alt="Seven frogs in mushroom hats and coloured shirts on a meadow with big trees, in Toad Stool on Roblox.">
+    <img src="media/roblox.webp" width="768" height="432" loading="lazy" decoding="async" alt="Seven frogs in mushroom hats and coloured shirts on a meadow with big trees, in Toad Stool on Roblox.">
     <div>
       <h2>Toad Stool on Roblox</h2>
       <p>A free, separate game for a younger audience. We made it ourselves to deter copies of Toadstool on Roblox.</p>
@@ -179,6 +171,11 @@
     <video class="moving frog" src="media/trip.mp4?v=3" poster="media/trip.jpg?v=3" width="720" height="980" muted loop playsinline preload="none" aria-hidden="true"></video>
   </section>
 </main>
+
+<a class="shop follow" href="https://store.steampowered.com/app/5671740/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg>
+    <span><small>Coming soon on</small> Steam</span>
+  </a>
 
 <footer class="foot">
   <nav class="foot-links" aria-label="More pages">
@@ -308,6 +305,13 @@
     video.replaceWith(dance);
   }
 
+  // The Steam button comes along once the one at the top has scrolled away.
+  const follow = document.querySelector('.follow');
+  new IntersectionObserver(([{ isIntersecting }]) => {
+    follow.classList.toggle('on', !isIntersecting);
+    // everything below the window counts as seen, so only going past the button brings it
+  }, { rootMargin: '0px 0px 99999px' }).observe(document.querySelector('.ways .steam'));
+
   // Click a screenshot to see it large.
   const viewer = document.querySelector('.viewer');
   const slot = viewer.querySelector('.viewer-media');
@@ -315,6 +319,7 @@
     button.addEventListener('click', () => {
       const big = button.querySelector('img').cloneNode();
       big.removeAttribute('loading');
+      big.sizes = '100vw';
       slot.replaceChildren(big);
       viewer.showModal();
     });

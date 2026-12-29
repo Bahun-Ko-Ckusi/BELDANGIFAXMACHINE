@@ -88,7 +88,7 @@ img, video { display: block; max-width: 100%; height: auto; }
 .garden {
   position: sticky;
   top: var(--bar);
-  height: calc(100svh - var(--bar) - 262px);
+  height: calc(100svh - var(--bar) - 316px);
   min-height: 300px;
   width: min(100%, 1560px);
   margin: 0 auto;
@@ -109,26 +109,28 @@ main > section { position: relative; z-index: 1; background: var(--paper); }
   padding: 28px var(--pad) 34px;
 }
 .intro p { margin: 0; font-size: clamp(1.05rem, 1rem + .35vw, 1.3rem); line-height: 1.45; max-width: 44ch; }
-.ways { display: flex; flex-wrap: wrap; align-items: stretch; gap: 14px; flex: none; }
-.ways .btn { display: flex; align-items: center; font-size: 1.1rem; padding: 13px 30px; }
+.ways { display: grid; gap: 12px; flex: none; }
 
-.steam {
-  display: inline-flex;
+/* the shops, one under the other and as wide as each other */
+.shop {
+  display: flex;
   align-items: center;
   gap: 16px;
-  flex: none;
-  background: #000;
   color: #fff;
+  background: #000;
   text-decoration: none;
-  padding: 11px 28px 11px 16px;
+  padding: 11px 26px 11px 16px;
   border: 2px solid #fff;
-  border-radius: 999px;
-  transition: background-color .18s, color .18s;
 }
-.steam svg { width: 46px; height: 46px; fill: currentColor; }
-.steam span { font-weight: 800; font-stretch: 125%; font-size: 1.6rem; line-height: 1; letter-spacing: -0.03em; }
-.steam small { display: block; font-weight: 500; font-stretch: 100%; font-size: .92rem; letter-spacing: 0; margin-bottom: 4px; }
-.steam:hover { background: #fff; color: #000; }
+.shop svg { width: 42px; height: 42px; flex: none; fill: currentColor; }
+.shop span { font-weight: 800; font-stretch: 125%; font-size: 1.5rem; line-height: 1; letter-spacing: -0.03em; }
+.shop small { display: block; font-weight: 500; font-stretch: 100%; font-size: .92rem; letter-spacing: 0; margin-bottom: 4px; }
+.shop.steam, .shop.follow { background: #fff; color: #000; }
+.shop:hover { background: #000; color: #fff; text-decoration: underline; }
+.shop:not(.steam, .follow):hover { background: #fff; color: #000; }
+/* the same Steam button, which comes along while the page goes down */
+.follow { position: fixed; right: var(--pad); bottom: 24px; z-index: 4; visibility: hidden; opacity: 0; transform: translateY(16px); outline: 2px solid #000; transition: opacity .2s, transform .2s, visibility .2s; }
+.follow.on { visibility: visible; opacity: 1; transform: none; }
 
 .btn {
   display: inline-block;
@@ -138,7 +140,6 @@ main > section { position: relative; z-index: 1; background: var(--paper); }
   text-decoration: none;
   padding: 15px 26px;
   border: 2px solid var(--ink);
-  border-radius: 999px;
   cursor: pointer;
   transition: background-color .18s, color .18s;
 }
@@ -147,20 +148,11 @@ main > section { position: relative; z-index: 1; background: var(--paper); }
 
 /* the game */
 
-.game { display: grid; gap: 36px clamp(40px, 7vw, 110px); padding-bottom: clamp(36px, 4vw, 56px); }
-.game h2 { margin-bottom: 28px; text-wrap: balance; }
-@media (min-width: 860px) {
-  .game { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
-  .game .notice { grid-column: 1 / -1; }
-}
-
-.facts { margin: 0; }
-.facts div { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); }
-.facts dt { color: var(--soft); }
-.facts dd { margin: 0; font-weight: 600; }
-
-.notice { border: 2px solid var(--ink); border-radius: 14px; padding: 20px 24px; }
-.notice p { margin: 0; max-width: 88ch; }
+.game { display: grid; gap: 28px clamp(40px, 7vw, 110px); padding-bottom: clamp(40px, 5vw, 72px); }
+.game h2 { margin: 0; text-wrap: balance; }
+@media (min-width: 860px) { .game { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.game p { font-size: clamp(1.05rem, 1rem + .3vw, 1.25rem); }
+.game .warn, .notice p { font-size: 1rem; margin: 0; max-width: 72ch; }
 
 /* sections */
 
@@ -170,9 +162,10 @@ main > section { position: relative; z-index: 1; background: var(--paper); }
 .shot { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: #111; cursor: zoom-in; overflow: hidden; }
 .shot img { width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .shots .wide img { aspect-ratio: 21 / 9; object-position: 50% 78%; }
-@media (min-width: 700px) {
-  .shots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 701px) {
+  .shots { grid-template-columns: 2fr 1fr; }
   .shots .wide { grid-column: 1 / -1; }
+  .shots li:nth-child(2) { grid-row: span 2; }
 }
 
 /* the free game for younger players */
@@ -217,7 +210,6 @@ address { font-style: normal; line-height: 1.5; }
   color: var(--ink);
   background: #000;
   border: 2px solid #8a8a8a;
-  border-radius: 10px;
   padding: 12px 14px;
   width: 100%;
 }
@@ -236,7 +228,7 @@ address { font-style: normal; line-height: 1.5; }
 
 /* the foot of every page */
 
-.foot { padding: 28px var(--pad) 44px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 32px; font-size: 1rem; color: var(--soft); }
+.foot { padding: 28px var(--pad) 120px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 32px; font-size: 1rem; color: var(--soft); }
 .foot p { margin: 0; }
 /* the people whose recordings are in the film */
 .credits { flex-basis: 100%; max-width: 90ch; font-size: .9rem; line-height: 1.5; }
@@ -264,7 +256,7 @@ address { font-style: normal; line-height: 1.5; }
 .viewer { width: min(1500px, 94vw); max-width: none; padding: 0; border: 0; background: none; color: #fff; }
 .viewer::backdrop { background: rgb(0 0 0 / .94); }
 .viewer form { display: flex; justify-content: flex-end; margin: 0 0 12px; }
-.close { font: 600 1rem/1 var(--sans); color: #fff; background: #000; border: 2px solid #fff; border-radius: 999px; padding: 12px 20px; cursor: pointer; }
+.close { font: 600 1rem/1 var(--sans); color: #fff; background: #000; border: 2px solid #fff; padding: 12px 20px; cursor: pointer; }
 .close:hover { background: #fff; color: #000; }
 .viewer-media img { width: 100%; height: auto; max-height: 82vh; object-fit: contain; }
 
@@ -281,13 +273,15 @@ address { font-style: normal; line-height: 1.5; }
   /* so that the menu stays one line */
   .top nav a[href$="#roblox"] { display: none; }
   .garden { height: calc(100svh - 113px - 382px); min-height: 230px; }
-  .ways { width: 100%; flex-direction: column; }
-  .ways .btn, .steam { justify-content: center; }
+  .ways { width: 100%; }
+  .follow { left: 0; right: 0; bottom: 0; padding: 9px var(--pad) calc(9px + env(safe-area-inset-bottom)); border-width: 2px 0 0; border-color: #000; outline: 0; }
+  .follow svg { width: 34px; height: 34px; }
+  .follow span { font-size: 1.3rem; }
   /* the smaller pictures lie side by side, to swipe through */
   .shots { grid-auto-flow: column; grid-auto-columns: 82%; overflow-x: auto; scroll-snap-type: x mandatory; margin-right: calc(-1 * var(--pad)); padding-right: var(--pad); }
   .shots li { scroll-snap-align: start; }
   .shots img, .shots .wide img { aspect-ratio: 16 / 10; }
-  .foot { flex-direction: column; padding-bottom: calc(44px + env(safe-area-inset-bottom)); }
+  .foot { flex-direction: column; padding-bottom: calc(108px + env(safe-area-inset-bottom)); }
   .foot-links { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
   .foot-links a { padding: 10px 0; }
   .contact-more .btn { width: 100%; text-align: center; }
