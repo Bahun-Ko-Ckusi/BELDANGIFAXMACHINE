@@ -1,6 +1,6 @@
 # Beldangi Fax Machine LC
 
-Website for Beldangi Fax Machine LC, an independent game studio in Vermont making
+Website for Beldangi Fax Machine LC, an independent game studio in Shelburne, Vermont making
 **Toadstool**.
 
 Live: https://beldangifaxmachine.com (custom domain, `CNAME` file)
@@ -9,12 +9,19 @@ Live: https://beldangifaxmachine.com (custom domain, `CNAME` file)
 
 | File | What it is |
 | --- | --- |
-| `index.html` | Studio title, Toadstool, screenshots, contact |
+| `index.html` | Start-up film, Toadstool, screenshots, about the studio, contact |
+| `contact.html` | Contact form (FormSubmit) |
 | `terms.html` | Terms of Service for Toadstool and this site |
 | `privacy.html` | Privacy Policy |
 | `404.html` | Not-found page |
-| `styles.css` | All styling. Brand colours match the Toadstool site (`:root` at the top) |
-| `media/` | Real gameplay: `world.mp4` (giant-mushroom field), `grow.mp4` and `cut.mp4` (lab loops), and stills |
+| `styles.css` | All styling: black and white like the logo, colour only comes from the game's pictures |
+| `media/` | `startup.mp4` (our start-up film) and `trip.mp4` (its endless last part), the logo, and game pictures |
+
+The logo and both films are made in the game's project by `tools/build_company_intro.py web FOLDER`
+(VectorCraft, AniCraft and SoundCraft), so change them there and copy them over.
+
+The Steam button on the home page goes to the store page of app 5671740. Steam shows its front page there until
+the store page is public. After that, change "Coming soon on" if the game is out.
 
 No build step. Edit, commit, push. GitHub Pages serves `main` at the repo root.
 

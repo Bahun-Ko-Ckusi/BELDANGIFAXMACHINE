@@ -1,5 +1,5 @@
 END USER LICENSE AGREEMENT - TOADSTOOL
-Last updated November 29, 2026
+Last updated December 28, 2026
 
 This End User License Agreement (“EULA”) is between you and Beldangi Fax Machine LC, a Vermont limited liability company (“we”, “us”), and covers the video game Toadstool, also shown in the game as “Toadstool Labs” (the “game”). It is part of our Terms of Service (https://beldangifaxmachine.com/terms.html). By installing or playing the game you agree to this EULA. If you don’t agree, don’t install or play the game.
 
@@ -96,4 +96,4 @@ We may update these terms, for example when the game leaves early access. The la
 
 16. CONTACT
 
-Beldangi Fax Machine LC, Vermont, USA. Questions about these terms: beldangifaxmachine@gmail.com
+Beldangi Fax Machine LC, 145 Pine Haven Shores Rd, #1000A, Shelburne, VT 05482, USA. Questions about these terms: beldangifaxmachine@gmail.com

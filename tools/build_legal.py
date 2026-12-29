@@ -9,7 +9,9 @@ import pathlib
 import re
 import sys
 
-UPDATED = "November 29, 2026"
+UPDATED = "December 28, 2026"
+# where the company is, at the foot of the terms and the privacy policy
+ADDRESS = "Beldangi Fax Machine LC, 145 Pine Haven Shores Rd, #1000A, Shelburne, VT 05482, USA"
 EMAIL = "beldangifaxmachine@gmail.com"
 MAIL = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
 GAME_SITE = "https://bahun-ko-ckusi.github.io/toadstoolweblink/"
@@ -203,7 +205,7 @@ update, the new terms apply.</p>
 """)
 
 CONTACT = ("contact", "Contact", f"""
-<p>Beldangi Fax Machine LC, Vermont, USA. Questions about these terms: {MAIL}</p>
+<p>{ADDRESS}. Questions about these terms: {MAIL}</p>
 """)
 
 TERMS_INTRO = f"""
@@ -349,7 +351,7 @@ on this page, with the date it last changed at the top. If a change affects what
 we&rsquo;ll update this policy before that game update ships.</p>
 """),
     ("contact", "Contact", f"""
-<p>Beldangi Fax Machine LC, Vermont, USA. Privacy questions or requests: {MAIL}</p>
+<p>{ADDRESS}. Privacy questions or requests: {MAIL}</p>
 """),
 ]
 
@@ -480,7 +482,7 @@ def game_page(title, body):
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{title} - Toadstool</title>
     <meta name="description" content="{title} for Toadstool, an 18+ game by Beldangi Fax Machine LC.">
-    <link rel="icon" type="image/png" href="gallery/character.png">
+    <link rel="icon" type="image/svg+xml" href="gallery/icon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -489,7 +491,7 @@ def game_page(title, body):
 <body class="legal">
 
     <header class="nav nav-solid">
-        <a class="wordmark" href="index.html">Toadstool</a>
+        <a class="wordmark" href="index.html"><img src="gallery/logo.svg" width="680" height="841" alt="">Toadstool</a>
         <nav>
             {links}
         </nav>
@@ -520,19 +522,20 @@ def co_page(title, body):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0e0c0a">
+<meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <title>{title} — Beldangi Fax Machine LC</title>
 <meta name="description" content="{title} for Toadstool and the Beldangi Fax Machine LC websites.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header class="top">
-  <a class="studio" href="./">Beldangi Fax Machine LC</a>
+  <a class="home" href="./" aria-label="Beldangi Fax Machine LC, home"><img src="media/logo.svg" width="680" height="543" alt=""></a>
   <nav aria-label="Pages">
     <a href="./#toadstool">Toadstool</a>
     <a href="terms.html">Terms</a>

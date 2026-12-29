@@ -4,58 +4,87 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beldangi Fax Machine LC</title>
-<meta name="description" content="Beldangi Fax Machine LC is a software and game development company in Vermont making Toadstool, a super realistic psychology and mycology game for adults 18+.">
-<meta name="theme-color" content="#0e0c0a">
+<meta name="description" content="Beldangi Fax Machine LC is a software and game development company in Shelburne, Vermont making Toadstool, a super realistic psychology and mycology game for adults 18+.">
+<meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://beldangifaxmachine.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:title" content="Beldangi Fax Machine LC">
 <meta property="og:description" content="Makers of Toadstool, a super realistic psychology and mycology game starring a toad.">
-<meta property="og:image" content="https://beldangifaxmachine.com/media/plates.jpg">
+<meta property="og:image" content="https://beldangifaxmachine.com/media/share.png">
+<meta property="og:url" content="https://beldangifaxmachine.com/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<!-- tells search engines who we are and where -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Beldangi Fax Machine LC",
+  "url": "https://beldangifaxmachine.com/",
+  "logo": "https://beldangifaxmachine.com/apple-touch-icon.png",
+  "email": "beldangifaxmachine@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "145 Pine Haven Shores Rd, #1000A",
+    "addressLocality": "Shelburne",
+    "addressRegion": "VT",
+    "postalCode": "05482",
+    "addressCountry": "US"
+  }
+}
+</script>
 </head>
 <body>
 
-<header class="top">
-  <a class="studio" href="./">Beldangi Fax Machine LC</a>
-  <nav aria-label="Sections">
-    <a href="#toadstool">Toadstool</a>
-    <a href="#studio">Studio</a>
-    <a href="#screens">Screenshots</a>
-    <a href="contact.html">Contact</a>
-  </nav>
-</header>
+<div class="start">
+  <header class="top">
+    <a class="home" href="./" aria-label="Beldangi Fax Machine LC, home"><img src="media/logo.svg" width="680" height="543" alt=""></a>
+    <nav aria-label="Sections">
+      <a href="#toadstool">Toadstool</a>
+      <a href="#screens">Screenshots</a>
+      <a href="#studio">Studio</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <!-- the start-up film of our games. It runs once, then trip.mp4 goes on from its last frame for ever -->
+  <div class="film">
+    <video id="startup" src="media/startup.mp4" width="1920" height="1080" muted autoplay playsinline preload="auto"
+           aria-label="A fax machine lights up in the dark and prints a frog, and the frog starts to trip."></video>
+    <video id="trip" src="media/trip.mp4" width="1920" height="1080" muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <div class="film-buttons">
+      <button type="button" id="again">Play with sound</button>
+      <button type="button" id="pause">Pause</button>
+    </div>
+  </div>
+
+  <h1>Beldangi <span>Fax Machine</span></h1>
+  <div class="intro">
+    <p>A software and game development company in Shelburne, Vermont. We build our games in Godot,
+    and right now we&rsquo;re making <a href="#toadstool">Toadstool</a>.</p>
+    <!-- Steam shows its front page here until our store page is public -->
+    <a class="steam" href="https://store.steampowered.com/app/5671740/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg>
+      <span><small>Coming soon on</small> Steam</span>
+    </a>
+  </div>
+</div>
 
 <main>
-  <section class="title-space">
-    <h1><span>Beldangi</span> <span>Fax Machine LC</span></h1>
-    <p class="title-line">A software and game development company in Vermont. We build our games in Godot,
-    and right now we&rsquo;re making <a href="#toadstool">Toadstool</a>.</p>
-  </section>
-
-  <section class="hero" id="toadstool" aria-labelledby="game-title">
-    <div class="hero-media">
-      <video src="media/world.mp4" poster="media/world.jpg" width="630" height="680"
-             muted loop playsinline autoplay preload="metadata"
-             aria-label="Walking through a field of giant mushrooms in Toadstool."></video>
-    </div>
-    <div class="hero-text">
+  <section id="toadstool" aria-labelledby="game-title">
+    <div class="game-picture">
+      <img src="media/night-log.jpg" width="1920" height="1080" alt="A mushroom growing on a mossy fallen log at night in Toadstool.">
       <h2 id="game-title">Toadstool</h2>
-      <p class="lede">A super realistic psychology and mycology game starring a toad.</p>
-      <p class="when">Early access is coming to Steam soon, for about $14.</p>
-      <a class="btn" href="https://bahun-ko-ckusi.github.io/toadstoolweblink/">Visit the Toadstool site</a>
-      <p class="age-note">18+ only. Shows drug use (psilocybin) and intense flashing lights. <a href="age.html">18+ content notice</a></p>
     </div>
-  </section>
-
-  <section class="block" id="about-game">
-    <h2>About Toadstool</h2>
-    <div class="about">
-      <div class="about-text">
+    <div class="game">
+      <div class="game-text">
+        <p class="lede">A super realistic psychology and mycology game starring a toad.</p>
         <p>Toadstool is a game about a toad, a lab, and a lot of mushrooms. You do all
         of the lab work yourself: agar, culturing, setup, and running your own mycology
         lab to grow mushrooms.</p>
@@ -64,48 +93,61 @@
         place to have supplies delivered to the lab.</p>
         <p>A full storyline is coming in about six to nine months. Early supporters will
         get an early access badge later on.</p>
-        <p class="age-block">Toadstool is for adults 18 and over. It depicts the growing and use of psilocybin mushrooms and other drugs, and some scenes have intense flashing colours. The game shows a content warning every time it starts. It is fiction: never eat a wild mushroom because of anything you saw in it.</p>
       </div>
-      <dl class="facts">
-        <div><dt>Platform</dt><dd>PC, on Steam</dd></div>
-        <div><dt>Price</dt><dd>About $14 in early access</dd></div>
-        <div><dt>Release</dt><dd>Early access coming soon</dd></div>
-        <div><dt>Age</dt><dd>18+, mature themes</dd></div>
-        <div><dt>Made with</dt><dd>Godot</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section class="block" id="studio">
-    <h2>About the studio</h2>
-    <div class="about-text">
-      <p>I&rsquo;m from Nepal. My grandparents and both of my parents lived through
-      the Druk regime, and their story is a big part of who I am.</p>
-      <p>Beldangi Fax Machine LC is a software and game development company. We make
-      experiences and stories built from what I&rsquo;ve collected over the years:
-      inspired by my family&rsquo;s life, and by the lives and stories of people today
-      that I find interesting or know firsthand.</p>
+      <div class="game-side">
+        <dl class="facts">
+          <div><dt>Platform</dt><dd>PC, on Steam</dd></div>
+          <div><dt>Price</dt><dd>About $14 in early access</dd></div>
+          <div><dt>Release</dt><dd>Early access coming soon</dd></div>
+          <div><dt>Age</dt><dd>18+, mature themes</dd></div>
+          <div><dt>Made with</dt><dd>Godot</dd></div>
+        </dl>
+        <a class="btn" href="https://bahun-ko-ckusi.github.io/toadstoolweblink/">Visit the Toadstool site</a>
+      </div>
+      <div class="notice">
+        <p><strong>18+ only. Shows drug use (psilocybin) and intense flashing lights.</strong>
+        Toadstool is for adults 18 and over. It depicts the growing and use of psilocybin mushrooms and other drugs, and some scenes have intense flashing colours. The game shows a content warning every time it starts. It is fiction: never eat a wild mushroom because of anything you saw in it. <a href="age.html">18+ content notice</a></p>
+      </div>
     </div>
   </section>
 
   <section class="block" id="screens">
     <h2>Screenshots</h2>
     <ul class="shots">
-      <li>
-        <button class="shot" type="button" aria-label="View larger: colonized plates on the lab bench">
-          <img src="media/plates.jpg" width="1280" height="656" loading="lazy" decoding="async"
-               alt="Four colonized petri dishes on a lab bench under a ceiling light.">
-        </button>
-        <p>Colonized plates on the lab bench.</p>
-      </li>
+      <li class="wide"><button class="shot" type="button" aria-label="View larger: rain in the forest at night">
+        <img src="media/rain.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Rain at night over a fallen tree, with white mushrooms in the grass beside it."></button></li>
+      <li><button class="shot" type="button" aria-label="View larger: the toad with its tongue out">
+        <img class="toad" src="media/toad.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="A green toad in a hoodie with red eyes, sticking its tongue out."></button></li>
+      <li><button class="shot" type="button" aria-label="View larger: mushrooms on a tree stump">
+        <img src="media/stump.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Three small brown mushrooms and moss on a tree stump in tall grass."></button></li>
+      <li class="wide"><button class="shot" type="button" aria-label="View larger: the title screen">
+        <img src="media/title-screen.jpg" width="1513" height="851" loading="lazy" decoding="async" alt="The title screen: mushrooms growing on a white block in a wooden room full of shelves with mushrooms."></button></li>
     </ul>
   </section>
 
-  <section class="block" id="contact">
+  <section class="sheet" id="studio">
+    <div class="sheet-in">
+      <div>
+        <h2>About the studio</h2>
+        <p>I&rsquo;m from Nepal. My grandparents and both of my parents lived through
+        the Druk regime, and their story is a big part of who I am.</p>
+        <p>Beldangi Fax Machine LC is a software and game development company. We make
+        experiences and stories built from what I&rsquo;ve collected over the years:
+        inspired by my family&rsquo;s life, and by the lives and stories of people today
+        that I find interesting or know firsthand.</p>
+      </div>
+      <img src="media/logo_black.svg" width="680" height="543" loading="lazy" alt="The Beldangi Fax Machine logo: a fax machine with BFM on its front.">
+    </div>
+  </section>
+
+  <section class="block contact" id="contact">
     <h2>Contact</h2>
     <p>For business, press, or anything else:</p>
     <a class="mail" href="mailto:beldangifaxmachine@gmail.com">beldangifaxmachine@gmail.com</a>
-    <p class="contact-link"><a class="btn" href="contact.html">Send us a message</a></p>
+    <div class="contact-more">
+      <a class="btn" href="contact.html">Send us a message</a>
+      <address>Beldangi Fax Machine LC<br>145 Pine Haven Shores Rd, #1000A<br>Shelburne, VT 05482</address>
+    </div>
   </section>
 </main>
 
@@ -117,40 +159,89 @@
     <a href="age.html">18+ Notice</a>
   </nav>
   <p>&copy; <span id="year">2026</span> Beldangi Fax Machine LC. All rights reserved.</p>
+  <p class="credits">Sounds in the start-up film, cut and mixed by us:
+    <a href="https://freesound.org/s/206007/">sw_MalibuOverheadLightSwitch</a> by jppi_Stu and
+    <a href="https://freesound.org/s/268791/">printerswitchon</a> by kwahmah_02, both
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, and CC0 recordings by OBXJohn,
+    DisasterServices, lolamadeus, ryancacophony and spt3125.</p>
 </footer>
 
 <dialog class="viewer" aria-label="Screenshot">
-  <form method="dialog"><button class="close" aria-label="Close">Close</button></form>
+  <form method="dialog"><button class="close">Close</button></form>
   <div class="viewer-media"></div>
 </dialog>
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  // Loops pause off-screen, and stay still for people who asked for less motion.
-  const loops = document.querySelectorAll('video');
+  const film = document.querySelector('.film');
+  const startup = document.getElementById('startup');
+  const trip = document.getElementById('trip');
+  const again = document.getElementById('again');
+  const pause = document.getElementById('pause');
+  let stopped = false;
+
+  // The one of the two that is on.
+  const shown = () => film.classList.contains('tripping') ? trip : startup;
+  const label = () => { pause.textContent = stopped ? 'Play' : 'Pause'; };
+
+  // Browsers may refuse to start a film by themselves, for example to save battery. Then he just stands there.
+  // A play() that we cut short ourselves by scrolling away also ends up here, and is nothing to worry about.
+  function refused(error) {
+    if (error.name === 'NotAllowedError') stand();
+  }
+
+  function stand() {
+    trip.poster = 'media/trip.png';
+    film.classList.add('tripping');
+    stopped = true;
+    label();
+  }
+
+  startup.addEventListener('ended', () => {
+    trip.currentTime = 0;
+    film.classList.add('tripping');
+    trip.play().catch(refused);
+  });
+
+  again.addEventListener('click', () => {
+    trip.pause();
+    film.classList.remove('tripping');
+    startup.currentTime = 0;
+    startup.muted = false;
+    startup.play();
+    stopped = false;
+    label();
+  });
+
+  pause.addEventListener('click', () => {
+    stopped = !stopped;
+    if (stopped) shown().pause(); else shown().play();
+    label();
+  });
+
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    loops.forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
-  } else if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause();
-    }), { threshold: 0.15 });
-    loops.forEach(v => io.observe(v));
+    startup.removeAttribute('autoplay');
+    startup.pause();
+    stand();
+  } else {
+    startup.play().catch(refused);
+    // no need to run where nobody sees it
+    new IntersectionObserver(([seen]) => {
+      if (stopped || shown().ended) return;
+      if (seen.isIntersecting) shown().play().catch(() => {}); else shown().pause();
+    }).observe(film);
   }
 
   // Click a screenshot to see it large.
   const viewer = document.querySelector('.viewer');
   const slot = viewer.querySelector('.viewer-media');
-  document.querySelectorAll('.shot').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const src = btn.querySelector('img, video');
-      const big = src.cloneNode(true);
+  document.querySelectorAll('.shot').forEach(button => {
+    button.addEventListener('click', () => {
+      const big = button.querySelector('img').cloneNode();
       big.removeAttribute('loading');
-      big.removeAttribute('aria-hidden');
-      if (big.tagName === 'VIDEO') { big.controls = true; big.muted = true; big.autoplay = true; }
       slot.replaceChildren(big);
-      if (typeof viewer.showModal === 'function') viewer.showModal();
-      if (big.tagName === 'VIDEO') big.play().catch(() => {});
+      viewer.showModal();
     });
   });
   viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
