@@ -342,7 +342,7 @@ them.</p>
 storing data is completely secure.</p>
 """),
     ("links", "Other sites", """
-<p>Our sites link to other services, including Steam, Instagram, TikTok and Linktree. Their
+<p>Our sites link to other services, including Steam, Roblox, GitHub, Instagram and TikTok. Their
 privacy practices are their own.</p>
 """),
     ("changes", "Changes", """
@@ -470,47 +470,51 @@ def pages():
 
 # ── game site (toadstoolweblink): keep its own chrome ─────────────────────
 def game_page(title, body):
-    links = """<a href="index.html">Home</a>
-            <a href="terms.html">Terms</a>
-            <a href="eula.html">EULA</a>
-            <a href="privacy.html">Privacy</a>
-            <a href="age.html">18+</a>"""
-    return f"""<!DOCTYPE html>
+    return f"""<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{title} - Toadstool</title>
-    <meta name="description" content="{title} for Toadstool, an 18+ game by Beldangi Fax Machine LC.">
-    <link rel="icon" type="image/svg+xml" href="gallery/icon.svg?v=3">
-    <link rel="apple-touch-icon" href="gallery/touch-icon.png?v=3">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=3">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<title>{title} - Toadstool</title>
+<meta name="description" content="{title} for Toadstool, an 18+ game by Beldangi Fax Machine LC.">
+<link rel="icon" href="gallery/icon.svg?v=4" type="image/svg+xml">
+<link rel="apple-touch-icon" href="gallery/touch-icon.png?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
-<body class="legal">
+<body>
+<header class="top">
+  <a class="home" href="./"><img src="gallery/logo.svg?v=4" width="680" height="841" alt=""><span>Toadstool</span></a>
+  <nav aria-label="Pages">
+    <a href="terms.html">Terms</a>
+    <a href="eula.html">EULA</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="age.html">18+</a>
+  </nav>
+</header>
 
-    <header class="nav nav-solid">
-        <a class="wordmark" href="index.html"><img src="gallery/logo.svg?v=3" width="84" height="104" alt="">Toadstool</a>
-        <nav>
-            {links}
-        </nav>
-    </header>
+<main class="doc">
+  <h1>{title}</h1>
+  <p class="updated">Last updated {UPDATED}</p>
+{indent(body, 2)}
+</main>
 
-    <main class="block narrow doc">
-        <p class="label">Last updated: {UPDATED}</p>
-        <h1>{title}</h1>
-{indent(body, 8)}
-    </main>
-
-    <footer class="footer">
-        <nav>
-            {links}
-        </nav>
-        <p class="fine">&copy; 2026 <a href="{CO_SITE}">Beldangi Fax Machine LC</a>. Toadstool is for adults 18+.</p>
-    </footer>
-
+<footer class="foot">
+  <nav class="foot-links" aria-label="More pages">
+    <a href="./">Home</a>
+    <a href="https://www.instagram.com/_toadstoollabs">Instagram</a>
+    <a href="https://www.tiktok.com/@beldangifaxmachinelc">TikTok</a>
+    <a href="terms.html">Terms of Service</a>
+    <a href="eula.html">EULA</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="age.html">18+ Notice</a>
+  </nav>
+  <p>&copy; 2026 <a href="https://beldangifaxmachine.com/">Beldangi Fax Machine LC</a>, 145 Pine Haven Shores Rd, #1000A, Shelburne, VT 05482. Toadstool is for adults 18+.</p>
+</footer>
 </body>
 </html>
 """
@@ -533,7 +537,7 @@ def co_page(title, body):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 <header class="top">

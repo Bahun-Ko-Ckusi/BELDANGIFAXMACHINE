@@ -274,5 +274,13 @@ address { font-style: normal; line-height: 1.5; }
   .hero h1 span { display: block; }
   .ways { width: 100%; flex-direction: column; }
   .ways .btn, .steam { justify-content: center; }
-  .shots .wide img { aspect-ratio: 16 / 10; }
+  /* the smaller pictures lie side by side, to swipe through */
+  .shots { grid-auto-flow: column; grid-auto-columns: 82%; overflow-x: auto; scroll-snap-type: x mandatory; margin-right: calc(-1 * var(--pad)); padding-right: var(--pad); }
+  .shots li { scroll-snap-align: start; }
+  .shots img, .shots .wide img { aspect-ratio: 16 / 10; }
+  .foot { flex-direction: column; padding-bottom: calc(44px + env(safe-area-inset-bottom)); }
+  .foot-links { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+  .foot-links a { padding: 10px 0; }
+  .contact-more .btn { width: 100%; text-align: center; }
+  .roblox .btn { display: block; text-align: center; }
 }
