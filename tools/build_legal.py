@@ -9,7 +9,7 @@ import pathlib
 import re
 import sys
 
-UPDATED = "December 28, 2026"
+UPDATED = "January 1, 2027"
 # where the company is, at the foot of the terms and the privacy policy
 ADDRESS = "Beldangi Fax Machine LC, 145 Pine Haven Shores Rd, #1000A, Shelburne, VT 05482, USA"
 EMAIL = "beldangifaxmachine@gmail.com"
@@ -209,8 +209,7 @@ CONTACT = ("contact", "Contact", f"""
 """)
 
 TERMS_INTRO = f"""
-<p>These terms cover the video game <strong>Toadstool</strong>, also shown in the game as
-&ldquo;Toadstool Labs&rdquo; (the &ldquo;game&rdquo;), including early access and its online
+<p>These terms cover the video game <strong>Toadstool</strong> (the &ldquo;game&rdquo;), including early access and its online
 features, and our websites: the <a href="{GAME_SITE}">Toadstool site</a> and the
 <a href="{CO_SITE}">Beldangi Fax Machine LC site</a>. The game and the sites are made and
 published by <strong>Beldangi Fax Machine LC</strong>, a Vermont limited liability company
@@ -230,8 +229,7 @@ terms. If you don&rsquo;t agree, don&rsquo;t play the game or use the sites.</p>
 EULA_INTRO = """
 <p>This End User License Agreement (&ldquo;EULA&rdquo;) is between you and <strong>Beldangi Fax
 Machine LC</strong>, a Vermont limited liability company (&ldquo;we&rdquo;, &ldquo;us&rdquo;),
-and covers the video game <strong>Toadstool</strong>, also shown in the game as &ldquo;Toadstool
-Labs&rdquo; (the &ldquo;game&rdquo;). It is part of our <a href="terms.html">Terms of
+and covers the video game <strong>Toadstool</strong> (the &ldquo;game&rdquo;). It is part of our <a href="terms.html">Terms of
 Service</a>. By installing or playing the game you agree to this EULA. If you don&rsquo;t agree,
 don&rsquo;t install or play the game.</p>
 
@@ -251,8 +249,7 @@ EULA = [AGE, CONTENT, MUSHROOMS, HEALTH, LICENSE, ONLINE, STEAM, EARLY, IP, WARR
 # ── privacy policy ─────────────────────────────────────────────────────────
 PRIVACY_INTRO = f"""
 <p>This policy explains what information <strong>Beldangi Fax Machine LC</strong> (&ldquo;we&rdquo;,
-&ldquo;us&rdquo;) collects through the video game <strong>Toadstool</strong> (also shown in the game
-as &ldquo;Toadstool Labs&rdquo;) and our websites: the <a href="{GAME_SITE}">Toadstool site</a> and
+&ldquo;us&rdquo;) collects through the video game <strong>Toadstool</strong> and our websites: the <a href="{GAME_SITE}">Toadstool site</a> and
 the <a href="{CO_SITE}">Beldangi Fax Machine LC site</a>. The short version: the game sends only
 what its online features need, most of it is deleted within a day, we run no ads or tracking,
 and we don&rsquo;t sell anything about you.</p>
@@ -361,7 +358,7 @@ we&rsquo;ll update this policy before that game update ships.</p>
 IN_GAME_WARNING = """
 <div class="notice" role="note">
   <p><strong>CONTENT WARNING &ndash; 18+</strong></p>
-  <p>Toadstool Labs is a work of fiction made for adults aged 18 or older.</p>
+  <p>Toadstool is a work of fiction made for adults aged 18 or older.</p>
   <p>It shows the growing and use of psilocybin mushrooms and other drugs. Psilocybin is a
   Schedule I controlled substance in the United States and is illegal in many other countries.</p>
   <p>The game does not encourage, promote or condone illegal activity, and nothing in it is a real
@@ -506,7 +503,8 @@ def game_page(title, body):
 <footer class="foot">
   <nav class="foot-links" aria-label="More pages">
     <a href="./">Home</a>
-    <a href="https://www.instagram.com/_toadstoollabs">Instagram</a>
+    <a href="https://x.com/Play_ToadStool">X</a>
+    <a href="https://www.instagram.com/play_toadstool/">Instagram</a>
     <a href="https://www.tiktok.com/@beldangifaxmachinelc">TikTok</a>
     <a href="terms.html">Terms of Service</a>
     <a href="eula.html">EULA</a>
