@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="styles.css?v=9">
 <script>
   // The start-up film is the loader. It plays when somebody arrives or reloads, and not when they come back from
   // another page here, follow a link to one section, or asked their device for less motion.
@@ -106,28 +106,19 @@
 
   <section class="block" id="toadstool" aria-labelledby="game-title">
     <div class="game">
-      <h2 id="game-title">Run your own mushroom lab</h2>
+      <h2 id="game-title">A toad, a cave and a lot of mushrooms</h2>
       <div>
-        <p>You do all of the lab work yourself: agar, culturing, setup, and running your own mycology
-        lab to grow mushrooms.</p>
-        <p>Early access has every mushroom in a small simulator. You get the whole lab and an outside area, NPCs to talk to,
-        a library to look around, and orders you can place to have supplies delivered to the lab.</p>
+        <p>You play a toad who lives in the forest. Mushrooms grow on the logs, on the stumps and in the grass. The magic
+        ones change what the toad sees: the ground breathes, the trees bend, and the colours come apart.</p>
+        <p>Early access is a small simulator with every mushroom in it.</p>
         <p>It is coming soon to Steam for PC, for about $14. A full storyline follows in about six to nine months, and early
         supporters will get an early access badge later on.</p>
         <p class="warn"><strong>18+ only. Shows drug use (psilocybin) and intense flashing lights.</strong>
         Toadstool is for adults 18 and over. It depicts the growing and use of psilocybin mushrooms and other drugs, and some scenes have intense flashing colours. The game shows a content warning every time it starts. It is fiction: never eat a wild mushroom because of anything you saw in it. <a href="age.html">18+ content notice</a></p>
       </div>
     </div>
-    <ul class="shots" id="screens" aria-label="Screenshots">
-      <li class="wide"><button class="shot" type="button" aria-label="View larger: a mushroom on a log at night">
-        <img src="media/night-log-1600.webp" srcset="media/night-log-800.webp 800w, media/night-log-1600.webp 1600w" sizes="(max-width: 700px) 82vw, 100vw" width="1920" height="1080" loading="lazy" decoding="async" alt="A mushroom growing on a mossy fallen log at night in Toadstool."></button></li>
-      <li><button class="shot" type="button" aria-label="View larger: rain in the forest at night">
-        <img src="media/rain-1600.webp" srcset="media/rain-800.webp 800w, media/rain-1600.webp 1600w" sizes="(max-width: 700px) 82vw, 50vw" width="1600" height="900" loading="lazy" decoding="async" alt="Rain at night over a fallen tree, with white mushrooms in the grass beside it."></button></li>
-      <li><button class="shot" type="button" aria-label="View larger: mushrooms on a tree stump">
-        <img src="media/stump-1600.webp" srcset="media/stump-800.webp 800w, media/stump-1600.webp 1600w" sizes="(max-width: 700px) 82vw, 50vw" width="1600" height="900" loading="lazy" decoding="async" alt="Three small brown mushrooms and moss on a tree stump in tall grass."></button></li>
-      <li><button class="shot" type="button" aria-label="View larger: the title screen">
-        <img src="media/title-screen-1600.webp" srcset="media/title-screen-800.webp 800w, media/title-screen-1600.webp 1600w" sizes="(max-width: 700px) 82vw, 50vw" width="1513" height="851" loading="lazy" decoding="async" alt="The title screen: mushrooms growing on a white block in a wooden room full of shelves with mushrooms."></button></li>
-    </ul>
+    <button class="shot" type="button" aria-label="View larger: a mushroom on a log at night">
+      <img src="media/night-log-1600.webp" srcset="media/night-log-800.webp 800w, media/night-log-1600.webp 1600w" sizes="100vw" width="1920" height="1080" loading="lazy" decoding="async" alt="A mushroom growing on a mossy fallen log at night in Toadstool."></button>
   </section>
 
   <!-- the free game for younger players. It has nothing of the 18+ game in it -->
@@ -312,17 +303,14 @@
     // everything below the window counts as seen, so only going past the button brings it
   }, { rootMargin: '0px 0px 99999px' }).observe(document.querySelector('.ways .steam'));
 
-  // Click a screenshot to see it large.
+  // Click the screenshot to see it large.
   const viewer = document.querySelector('.viewer');
   const slot = viewer.querySelector('.viewer-media');
-  document.querySelectorAll('.shot').forEach(button => {
-    button.addEventListener('click', () => {
-      const big = button.querySelector('img').cloneNode();
-      big.removeAttribute('loading');
-      big.sizes = '100vw';
-      slot.replaceChildren(big);
-      viewer.showModal();
-    });
+  document.querySelector('.shot').addEventListener('click', e => {
+    const big = e.currentTarget.querySelector('img').cloneNode();
+    big.removeAttribute('loading');
+    slot.replaceChildren(big);
+    viewer.showModal();
   });
   viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
   viewer.addEventListener('close', () => slot.replaceChildren());

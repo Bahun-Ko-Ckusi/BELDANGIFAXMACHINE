@@ -158,15 +158,8 @@ main > section { position: relative; z-index: 1; background: var(--paper); }
 
 .block { padding: clamp(40px, 5vw, 72px) var(--pad) clamp(56px, 6vw, 96px); }
 
-.shots { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-.shot { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: #111; cursor: zoom-in; overflow: hidden; }
-.shot img { width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-.shots .wide img { aspect-ratio: 21 / 9; object-position: 50% 78%; }
-@media (min-width: 701px) {
-  .shots { grid-template-columns: 2fr 1fr; }
-  .shots .wide { grid-column: 1 / -1; }
-  .shots li:nth-child(2) { grid-row: span 2; }
-}
+.shot { display: block; width: 100%; padding: 0; border: 0; background: #111; cursor: zoom-in; }
+.shot img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 78%; }
 
 /* the free game for younger players */
 
@@ -278,9 +271,7 @@ address { font-style: normal; line-height: 1.5; }
   .follow svg { width: 34px; height: 34px; }
   .follow span { font-size: 1.3rem; }
   /* the smaller pictures lie side by side, to swipe through */
-  .shots { grid-auto-flow: column; grid-auto-columns: 82%; overflow-x: auto; scroll-snap-type: x mandatory; margin-right: calc(-1 * var(--pad)); padding-right: var(--pad); }
-  .shots li { scroll-snap-align: start; }
-  .shots img, .shots .wide img { aspect-ratio: 16 / 10; }
+  .shot img { aspect-ratio: 16 / 10; }
   .foot { flex-direction: column; padding-bottom: calc(108px + env(safe-area-inset-bottom)); }
   .foot-links { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
   .foot-links a { padding: 10px 0; }

@@ -9,7 +9,7 @@ Live: https://beldangifaxmachine.com (custom domain, `CNAME` file)
 
 | File | What it is |
 | --- | --- |
-| `index.html` | Start-up film as the loader, then Toadstool, screenshots, about the studio, contact |
+| `index.html` | Start-up film as the loader, then Toadstool with one screenshot, about the studio, contact |
 | `contact.html` | Contact form (FormSubmit) |
 | `terms.html` | Terms of Service for Toadstool and this site |
 | `privacy.html` | Privacy Policy |
