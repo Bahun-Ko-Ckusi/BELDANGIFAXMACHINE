@@ -2,7 +2,7 @@
 so the game site and the company site never say different things. Also writes plain-text copies
 for pasting into Steamworks (steam/ in the company repo).
 
-Run: python3 tools/build_legal.py ~/toadstoolweblink ~/BELDANGIFAXMACHINE
+Run: python3 tools/build_legal.py toad-stool .
 """
 import html as htmllib
 import pathlib
@@ -14,7 +14,7 @@ UPDATED = "January 1, 2027"
 ADDRESS = "Beldangi Fax Machine LC, 145 Pine Haven Shores Rd, #1000A, Shelburne, VT 05482, USA"
 EMAIL = "beldangifaxmachine@gmail.com"
 MAIL = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
-GAME_SITE = "https://bahun-ko-ckusi.github.io/toadstoolweblink/"
+GAME_SITE = "https://beldangifaxmachine.com/toad-stool/"
 CO_SITE = "https://beldangifaxmachine.com/"
 
 # ── sections, shared between the Terms and the EULA ─────────────────────────
@@ -465,7 +465,7 @@ def pages():
     ]
 
 
-# ── game site (toadstoolweblink): keep its own chrome ─────────────────────
+# ── game site (toad-stool folder): keep its own chrome ─────────────────────
 def game_page(title, body):
     return f"""<!doctype html>
 <html lang="en">

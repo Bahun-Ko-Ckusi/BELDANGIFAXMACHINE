@@ -14,6 +14,7 @@ Live: https://beldangifaxmachine.com (custom domain, `CNAME` file)
 | `terms.html` | Terms of Service for Toadstool and this site |
 | `privacy.html` | Privacy Policy |
 | `404.html` | Not-found page |
+| `toad-stool/` | The Toadstool site, at https://beldangifaxmachine.com/toad-stool/ |
 | `grow.js` | Grows the mushrooms on the first screen while the page scrolls by. The page never waits for them. A phone gets one, picked at random |
 | `logo.js` | Prints the frog out of a logo under the mouse. The Toadstool site has the same file |
 | `styles.css` | All styling: black and white like the logo, colour only comes from the game's pictures |
@@ -42,10 +43,10 @@ of that page.
 
 `terms.html` and `privacy.html` on this site and on the Toadstool site are generated
 from one script, so the two never say different things. Edit the text in
-`tools/build_legal.py`, then run it from your home folder:
+`tools/build_legal.py`, then run it from this folder:
 
 ```
-python3 BELDANGIFAXMACHINE/tools/build_legal.py toadstoolweblink BELDANGIFAXMACHINE
+python3 tools/build_legal.py toad-stool .
 ```
 
 and commit both repos. Update `UPDATED` at the top of the script whenever the text changes.
